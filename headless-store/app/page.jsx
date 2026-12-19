@@ -1,120 +1,67 @@
+import Image from 'next/image';
+import { Suspense } from 'react';
+import { pakstyleProducts } from '../lib/pakstyle-products';
 import Link from 'next/link';
-import { Truck, ShieldCheck, Banknote, RefreshCw, ArrowRight } from 'lucide-react';
-import { getPakstyleProducts } from '../lib/pakstyle-products';
-import ProductCard from '../components/ProductCard';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { categories, art } from '../lib/catalog.mjs';
+import { getCatalog } from '../lib/products';
+import ProductGrid from '../components/ProductGrid';
+import Hero from '../components/Hero';
+import Reveal from '../components/Reveal';
 
-export default async function HomePage(){
-  const products = getPakstyleProducts(8);
-  const featuredProducts = products.slice(0, 4);
+function Heading({ children, href, link }) {
+  return <div className="section-title"><h2>{children}</h2>
+    <Link className="text-link" href={href}>{link} <ArrowUpRight size={17}/></Link>
+  </div>;
+}
 
-  return (
-    <div className="container">
-      {/* Hero Section */}
-      <section className="hero-banner">
-        <img src="/hero-bg.png" alt="PakStyle Streetwear" className="hero-bg-img" />
-        <div className="hero-content">
-          <span className="hero-badge">New Collection 2026</span>
-          <h1 className="hero-title">Dress Bold.<br />Live Bold.</h1>
-          <p className="hero-subtitle">
-            PakStyle — Premium streetwear blending Pakistani heritage craftsmanship with modern urban fashion.
-          </p>
-          <Link href="/products" className="hero-cta-btn">
-            Shop Collection <ArrowRight size={20} />
-          </Link>
-        </div>
-      </section>
+async function Shelf({ offset }) {
+  const items = await getCatalog();
+  return <ProductGrid products={items.slice(offset, offset + 4)} />;
+}
 
-      {/* Trust Badges */}
-      <section className="trust-badges-grid">
-        <div className="trust-badge-item">
-          <div className="trust-badge-icon">
-            <Truck size={24} />
-          </div>
-          <div>
-            <h4 className="trust-badge-title">Free Nationwide Delivery</h4>
-            <p className="trust-badge-desc">On all orders above 3,000 PKR</p>
-          </div>
-        </div>
-        <div className="trust-badge-item">
-          <div className="trust-badge-icon">
-            <Banknote size={24} />
-          </div>
-          <div>
-            <h4 className="trust-badge-title">Cash on Delivery</h4>
-            <p className="trust-badge-desc">Pay at your doorstep anywhere in PK</p>
-          </div>
-        </div>
-        <div className="trust-badge-item">
-          <div className="trust-badge-icon">
-            <ShieldCheck size={24} />
-          </div>
-          <div>
-            <h4 className="trust-badge-title">100% Premium Quality</h4>
-            <p className="trust-badge-desc">Handcrafted with finest fabrics</p>
-          </div>
-        </div>
-        <div className="trust-badge-item">
-          <div className="trust-badge-icon">
-            <RefreshCw size={24} />
-          </div>
-          <div>
-            <h4 className="trust-badge-title">Hassle-Free Exchange</h4>
-            <p className="trust-badge-desc">7-day easy size exchange guarantee</p>
-          </div>
-        </div>
-      </section>
+function ShelfLoading() {
+  return <div className="loading" aria-label="Loading products" role="status">
+    <div className="product-grid">{[1,2,3,4].map(i => <div key={i} />)}</div>
+  </div>;
+}
 
-      {/* Featured Products */}
-      <section style={{margin:'60px 0'}}>
-        <div className="section-header">
-          <div>
-            <h2 className="section-title">Featured Products</h2>
-            <p className="section-subtitle">Discover our signature Pakistani streetwear & traditional fusion lineup.</p>
-          </div>
-          <Link href="/products" className="section-link">
-            View All <ArrowRight size={16} />
-          </Link>
-        </div>
-        <div className="product-grid">
-          {featuredProducts.map((p, idx) => (
-            <ProductCard key={p.id} product={p} badge={idx === 0 ? 'Best Seller' : idx === 1 ? 'New' : null} />
-          ))}
-        </div>
-      </section>
-
-      {/* Brand Story Section */}
-      <section className="brand-story-section">
-        <div className="brand-story-grid">
-          <div>
-            <img src="/brand-story.png" alt="PakStyle Heritage & Craftsmanship" className="brand-story-img" />
-          </div>
-          <div className="brand-story-content">
-            <span className="hero-badge" style={{borderColor:'var(--color-border)',color:'var(--color-primary)',background:'#FFFFFF'}}>Our Heritage</span>
-            <h2 className="brand-story-title">Craftsmanship Meets Urban Streetwear</h2>
-            <p className="brand-story-desc">
-              At PakStyle, we fuse centuries-old Pakistani artisan techniques — from intricate truck art patterns and Sindhi embroidery to Urdu calligraphy — with modern streetwear silhouettes. Every piece tells a story of culture, pride, and unapologetic self-expression.
-            </p>
-            <Link href="/products" className="hero-cta-btn" style={{padding:'12px 28px',fontSize:15}}>
-              Explore Story Collection
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* All Arrivals Grid */}
-      <section style={{margin:'60px 0'}}>
-        <div className="section-header">
-          <div>
-            <h2 className="section-title">Full Collection</h2>
-            <p className="section-subtitle">Explore our latest drops and classic heritage wear.</p>
-          </div>
-        </div>
-        <div className="product-grid">
-          {products.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
-      </section>
-    </div>
-  );
+export default function HomePage() {
+  return <>
+    <Hero titles={Object.fromEntries(pakstyleProducts.map(item => [item.handle, item.title]))} />
+    <section className="wrap section categories">
+      <Heading href="/products" link="Shop all">Shop by category</Heading>
+      <div className="tiles">
+        {categories.map(([id, name]) => <Link key={id} href={'/collections/' + id} className="tile">
+          <Image src={art(id)} fill alt="" unoptimized />
+          <div><h3>{name}</h3><ArrowUpRight size={26} /></div>
+        </Link>)}
+      </div>
+    </section>
+    <Reveal className="wrap section">
+      <Heading href="/collections/new-arrivals" link="View all">New arrivals</Heading>
+      <Suspense fallback={<ShelfLoading />}><Shelf offset={0} /></Suspense>
+    </Reveal>
+    <Reveal className="campaigns section">
+      {[['calligraphy', 'Streetwear', 'Art in motion', 'streetwear'], ['tradition', 'Traditional wear', 'Timeless cuts', 'traditional-wear']]
+        .map(([photo, label, title, group]) => <Link key={group} href={'/collections/' + group}>
+          <Image src={art(photo)} alt="" fill unoptimized />
+          <div><p className="eyebrow">{label}</p><h2>{title}</h2><span className="text-link">Shop the edit <ArrowRight size={18}/></span></div>
+        </Link>)}
+    </Reveal>
+    <Reveal className="wrap section">
+      <Heading href="/products" link="Shop all">The PakStyle picks</Heading>
+      <Suspense fallback={<ShelfLoading />}><Shelf offset={4} /></Suspense>
+    </Reveal>
+    <Reveal className="heritage section" id="heritage">
+      <div className="craft"><Image src="/editorial/craft.webp" alt="A textile artisan embroidering a floral motif by hand" fill unoptimized /></div>
+      <div className="story">
+        <p className="eyebrow">Our story</p>
+        <h2>From Pakistan,<br/>with pride<span>.</span></h2>
+        <p>The painted panels of a truck. The curve of an Urdu letter. The gold thread along a kurta collar.</p>
+        <p>PakStyle brings these details of Pakistani life into everyday menswear, from the hoodie you reach for on the weekend to the waistcoat you wear to a wedding.</p>
+        <Link className="text-link" href="/products">Explore the collection <ArrowRight size={18}/></Link>
+      </div>
+    </Reveal>
+  </>;
 }

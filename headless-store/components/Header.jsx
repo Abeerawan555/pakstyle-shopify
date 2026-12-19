@@ -1,111 +1,96 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
-import { useContext, useState, useRef, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { Search, Heart, User, ShoppingCart, X, Menu } from 'lucide-react';
+import { useContext, useEffect, useState, useRef } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { Search, Heart, ShoppingBag, Menu, ChevronDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { CartContext } from '../context/CartContext';
+import { useWishlist } from '../context/Wishlist';
+import { categories } from '../lib/catalog.mjs';
+import Dialog from './Dialog';
 
-export default function Header(){
+const nav = [
+  ['New Arrivals', '/collections/new-arrivals'],
+  ['Streetwear', '/collections/streetwear'],
+  ['Traditional Wear', '/collections/traditional-wear'],
+  ['Our Story', '/#heritage'],
+];
+
+export default function Header() {
   const { itemCount } = useContext(CartContext);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [query, setQuery] = useState('');
-  const inputRef = useRef(null);
+  const { saved } = useWishlist();
+  const [panel, setPanel] = useState('');
+  const pathname = usePathname();
   const router = useRouter();
-
+  const shop = useRef(null);
+  function close() { setPanel(''); }
   useEffect(() => {
-    if (searchOpen && inputRef.current) {
-      inputRef.current.focus();
-    }
-  }, [searchOpen]);
-
-  const toggleSearch = () => setSearchOpen((open) => !open);
-  const closeSearch = () => setSearchOpen(false);
-
-  const handleSubmit = (event) => {
+    const outside = e => { if (!shop.current?.contains(e.target)) setPanel(v => v === 'shop' ? '' : v); };
+    const escape = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+      document.removeEventListener('keydown', escape);
+    };
+  }, []);
+  useEffect(close, [pathname]);
+  function search(event) {
     event.preventDefault();
-    const trimmedQuery = query.trim();
-    if (!trimmedQuery) return;
-    closeSearch();
-    router.push(`/search?q=${encodeURIComponent(trimmedQuery)}`);
-  };
-
-  const handleKeyDown = (event) => {
-    if (event.key === 'Escape') {
-      closeSearch();
-    }
-  };
-
-  return (
-    <header className="site-header">
-      <div className="container header-inner">
-        <Link href="/" className="header-logo-link">
-          <img src="/pakstyle-logo.svg" alt="PakStyle" className="header-logo" />
-        </Link>
-
-        <nav className="header-nav desktop-only">
-          <Link href="/" className="nav-link">Home</Link>
-          <Link href="/products" className="nav-link">Catalog</Link>
-          <Link href="/contact" className="nav-link">Contact</Link>
+    const q = new FormData(event.currentTarget).get('q').trim();
+    if (q) { close(); router.push('/search?q=' + encodeURIComponent(q)); }
+  }
+  const logo = <Link href="/" className="logo" aria-label="PakStyle home" onClick={close}>
+    <Image src="/pakstyle-logo.svg" alt="PakStyle" width={210} height={50} unoptimized />
+  </Link>;
+  return <>
+    <Link href="/collections/new-arrivals" className="announcement">
+      <span className="spark">✦</span> Pakistani streetwear <i /> Explore new arrivals <ArrowRight size={14} />
+    </Link>
+    <header className="mast">
+      <div className="wrap mast-row">
+        <button className="icon menu" aria-label="Open menu" onClick={() => setPanel('menu')}><Menu /></button>
+        {logo}
+        <nav className="desktop-nav" aria-label="Main">
+          <div className="shop-nav" ref={shop}>
+            <button aria-expanded={panel === 'shop'} onClick={() => setPanel(panel === 'shop' ? '' : 'shop')}>
+              Shop <ChevronDown size={15} />
+            </button>
+            {panel === 'shop' && <div className="popover">
+              <Link href="/products" onClick={close}>Shop all <ArrowUpRight size={17}/></Link>
+              {categories.map(([id, name]) => <Link href={'/collections/' + id} onClick={close} key={id}>{name}</Link>)}
+            </div>}
+          </div>
+          {nav.map(([label, href]) => <Link key={label} href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</Link>)}
         </nav>
-
-        <div className="header-actions">
-          <button onClick={toggleSearch} type="button" className="header-icon-btn" aria-label="Search">
-            <Search size={20} />
-          </button>
-          <Link href="/wishlist" className="header-icon-btn desktop-only" aria-label="Wishlist">
-            <Heart size={20} />
-          </Link>
-          <Link href="/cart" className="header-icon-btn cart-icon" aria-label="Cart">
-            <ShoppingCart size={20} />
-            {itemCount > 0 && (
-              <span className="cart-badge">{itemCount}</span>
-            )}
-          </Link>
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            type="button"
-            className="header-icon-btn mobile-only"
-            aria-label="Menu"
-          >
-            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+        <div className="actions">
+          <button className="icon" aria-label="Search" onClick={() => setPanel('search')}><Search /></button>
+          <Link className="icon" href="/wishlist" aria-label="Wishlist"><Heart />
+            {!!saved?.length && <span className="count">{saved.length}</span>}</Link>
+          <Link className="icon" href="/cart" aria-label="Cart"><ShoppingBag />
+            {itemCount > 0 && <span className="count">{itemCount}</span>}</Link>
         </div>
       </div>
-
-      {/* Mobile Menu */}
-      <div className={`mobile-menu ${mobileMenuOpen ? 'mobile-menu-open' : ''}`}>
-        <nav className="mobile-nav">
-          <Link href="/" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>Home</Link>
-          <Link href="/products" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>Catalog</Link>
-          <Link href="/contact" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
-          <Link href="/wishlist" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>Wishlist</Link>
+      {panel === 'menu' && <Dialog label="Navigation" type="drawer" close={close}>
+        {logo}
+        <nav aria-label="Mobile" onClick={close}>
+          {[['Shop all', '/products'], nav[0], ...categories.map(([id, name]) => [name, '/collections/' + id]),
+            nav[3], ['Wishlist', '/wishlist'], ['Contact', '/contact']].map(([label, href]) =>
+            <Link href={href} key={label}>{label} <ArrowUpRight size={19}/></Link>)}
         </nav>
-      </div>
-
-      {/* Search Drawer */}
-      <div className={`search-drawer ${searchOpen ? 'search-drawer-open' : ''}`}>
-        <form onSubmit={handleSubmit} style={{padding:'20px 0'}}>
-          <div className="container" style={{display:'flex',gap:12,alignItems:'center'}}>
-            <div style={{position:'relative',flex:1}}>
-              <Search size={18} style={{position:'absolute',left:16,top:'50%',transform:'translateY(-50%)',color:'#9CA3AF'}} />
-              <input
-                ref={inputRef}
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={handleKeyDown}
-                placeholder="Search for products..."
-                aria-label="Search products"
-                className="search-input"
-              />
-            </div>
-            <button type="submit" className="search-submit-btn">Search</button>
-            <button type="button" onClick={closeSearch} className="header-icon-btn">
-              <X size={20} />
-            </button>
-          </div>
+      </Dialog>}
+      {panel === 'search' && <Dialog label="Search" type="search-panel" close={close}>
+        <h2>Search PakStyle</h2>
+        <form className="search-form" onSubmit={search}>
+          <Search size={20}/><input type="search" name="q" aria-label="Search products" maxLength={120} placeholder="Search the collection" required />
+          <button className="icon" aria-label="Show results"><ArrowRight /></button>
         </form>
-      </div>
+        <p className="small-title">Explore</p>
+        <div className="chips">{['Truck art', 'Kurta', 'Hoodie', 'Joggers'].map(q =>
+          <Link href={'/search?q=' + encodeURIComponent(q)} key={q} onClick={close}>{q}</Link>)}</div>
+      </Dialog>}
     </header>
-  );
+  </>;
 }

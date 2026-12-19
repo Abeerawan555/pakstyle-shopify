@@ -30,8 +30,8 @@ async function storefrontFixture(url, options) {
     if (name === 'getCollectionByHandle' && variables.handle === 'sample-collection') {
       return Response.json({ data: { collection: { title: 'Sample collection', products } } });
     }
-    if (name === 'searchProducts' && variables.query === 'shirt & scarf') {
-      return Response.json({ data: { products } });
+    if (name === 'getPakstyleCatalog') {
+      return Response.json({ data: Object.fromEntries(Array.from({ length: 8 }, (_, i) => ['p' + i, null])) });
     }
     if (name === 'getCart' && variables.id === cartId) {
       return Response.json({ data: { cart: { id: cartId, lines: { edges: [] }, totalQuantity: 0 } } });
@@ -80,7 +80,8 @@ test('collection route resolves the requested handle', async () => {
 });
 
 test('search resolves encoded, empty and repeated query parameters', async () => {
-  await page('/search?q=%20shirt%20%26%20scarf%20', product.title);
+  await page('/search?q=%20truck%20%26%20hoodie%20', 'Truck Art Streetwear Hoodie');
+  await page('/search?q=%20shirt%20%26%20scarf%20', 'No matching pieces');
   await page('/search', 'Enter a query');
   await page('/search?q=first&q=second', 'Enter a query');
 });

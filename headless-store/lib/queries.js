@@ -1,3 +1,18 @@
+import { handles } from './catalog.mjs';
+
+export const getPakstyleCatalog = `
+  query getPakstyleCatalog @inContext(country: US) {
+    ${handles.map((handle, index) => `
+      p${index}: product(handle: "${handle}") {
+        id handle availableForSale
+        variants(first: 20) { edges { node {
+          id sku availableForSale currentlyNotInStock
+          selectedOptions { name value } price { amount currencyCode }
+        } } }
+      }`).join('\n')}
+  }
+`;
+
 const productFields = `
   fragment ProductFields on Product {
     id

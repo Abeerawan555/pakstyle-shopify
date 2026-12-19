@@ -1,12 +1,5 @@
-/**
- * PakStyle Local Product Catalog
- * 
- * These products use AI-generated images and override the Shopify test catalog
- * until real products are added to the Shopify admin.
- * 
- * To remove this overlay and use only Shopify products, simply stop importing
- * this file and revert ProductCard / page.jsx changes.
- */
+/** Original PakStyle imagery, descriptions and PKR reference values for import validation.
+ * Display prices and purchasable sizes come from catalog.mjs and the Storefront API. */
 
 export const pakstyleProducts = [
   {
@@ -18,7 +11,7 @@ export const pakstyleProducts = [
     localImage: '/products/shalwar-kameez.png',
     priceRange: { minVariantPrice: { amount: '4,999', currencyCode: 'PKR' } },
     images: { edges: [{ node: { url: '/products/shalwar-kameez.png', altText: 'Royal Navy Shalwar Kameez' } }] },
-    variants: { edges: [{ node: { id: 'pakstyle-v1', title: 'Default', availableForSale: true, price: { amount: '4,999', currencyCode: 'PKR' } } }] },
+    availableForSale: false, variants: { edges: [] },
   },
   {
     id: 'pakstyle-2',
@@ -29,7 +22,7 @@ export const pakstyleProducts = [
     localImage: '/products/streetwear-hoodie.png',
     priceRange: { minVariantPrice: { amount: '3,499', currencyCode: 'PKR' } },
     images: { edges: [{ node: { url: '/products/streetwear-hoodie.png', altText: 'Truck Art Streetwear Hoodie' } }] },
-    variants: { edges: [{ node: { id: 'pakstyle-v2', title: 'Default', availableForSale: true, price: { amount: '3,499', currencyCode: 'PKR' } } }] },
+    availableForSale: false, variants: { edges: [] },
   },
   {
     id: 'pakstyle-3',
@@ -40,7 +33,7 @@ export const pakstyleProducts = [
     localImage: '/products/kurta-white.png',
     priceRange: { minVariantPrice: { amount: '3,999', currencyCode: 'PKR' } },
     images: { edges: [{ node: { url: '/products/kurta-white.png', altText: 'Classic White Kurta Pajama' } }] },
-    variants: { edges: [{ node: { id: 'pakstyle-v3', title: 'Default', availableForSale: true, price: { amount: '3,999', currencyCode: 'PKR' } } }] },
+    availableForSale: false, variants: { edges: [] },
   },
   {
     id: 'pakstyle-4',
@@ -51,7 +44,7 @@ export const pakstyleProducts = [
     localImage: '/products/graphic-tee.png',
     priceRange: { minVariantPrice: { amount: '1,999', currencyCode: 'PKR' } },
     images: { edges: [{ node: { url: '/products/graphic-tee.png', altText: 'Calligraphy Art Graphic Tee' } }] },
-    variants: { edges: [{ node: { id: 'pakstyle-v4', title: 'Default', availableForSale: true, price: { amount: '1,999', currencyCode: 'PKR' } } }] },
+    availableForSale: false, variants: { edges: [] },
   },
   {
     id: 'pakstyle-5',
@@ -62,7 +55,7 @@ export const pakstyleProducts = [
     localImage: '/products/embroidered-waistcoat.png',
     priceRange: { minVariantPrice: { amount: '5,499', currencyCode: 'PKR' } },
     images: { edges: [{ node: { url: '/products/embroidered-waistcoat.png', altText: 'Heritage Embroidered Waistcoat' } }] },
-    variants: { edges: [{ node: { id: 'pakstyle-v5', title: 'Default', availableForSale: true, price: { amount: '5,499', currencyCode: 'PKR' } } }] },
+    availableForSale: false, variants: { edges: [] },
   },
   {
     id: 'pakstyle-6',
@@ -73,7 +66,7 @@ export const pakstyleProducts = [
     localImage: '/products/bomber-jacket.png',
     priceRange: { minVariantPrice: { amount: '6,999', currencyCode: 'PKR' } },
     images: { edges: [{ node: { url: '/products/bomber-jacket.png', altText: 'Truck Art Bomber Jacket' } }] },
-    variants: { edges: [{ node: { id: 'pakstyle-v6', title: 'Default', availableForSale: true, price: { amount: '6,999', currencyCode: 'PKR' } } }] },
+    availableForSale: false, variants: { edges: [] },
   },
   {
     id: 'pakstyle-7',
@@ -84,7 +77,7 @@ export const pakstyleProducts = [
     localImage: '/products/jogger-pants.png',
     priceRange: { minVariantPrice: { amount: '2,799', currencyCode: 'PKR' } },
     images: { edges: [{ node: { url: '/products/jogger-pants.png', altText: 'Geometric Art Joggers' } }] },
-    variants: { edges: [{ node: { id: 'pakstyle-v7', title: 'Default', availableForSale: true, price: { amount: '2,799', currencyCode: 'PKR' } } }] },
+    availableForSale: false, variants: { edges: [] },
   },
   {
     id: 'pakstyle-8',
@@ -95,7 +88,7 @@ export const pakstyleProducts = [
     localImage: '/products/polo-shirt.png',
     priceRange: { minVariantPrice: { amount: '2,499', currencyCode: 'PKR' } },
     images: { edges: [{ node: { url: '/products/polo-shirt.png', altText: 'Heritage Crest Polo' } }] },
-    variants: { edges: [{ node: { id: 'pakstyle-v8', title: 'Default', availableForSale: true, price: { amount: '2,499', currencyCode: 'PKR' } } }] },
+    availableForSale: false, variants: { edges: [] },
   },
 ];
 

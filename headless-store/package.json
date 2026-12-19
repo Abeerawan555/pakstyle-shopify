@@ -15,6 +15,8 @@
     "add-products": "node scripts/add-products.js"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource/anton": "5.3.1",
     "dotenv": "^17.4.2",
     "lucide-react": "^1.18.0",
     "next": "16.5.3",
