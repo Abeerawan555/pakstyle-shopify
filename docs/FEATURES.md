@@ -8,7 +8,7 @@
 - SEO-friendly Liquid templates and metadata.
 
 ## Headless Store Features
-- Next.js 14 App Router storefront.
+- Next.js 16 App Router storefront.
 - Shopify Storefront API integration for products, collections, and search.
 - Homepage hero section and featured products.
 - Product listing with sort/filter capabilities.

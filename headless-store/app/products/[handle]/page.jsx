@@ -1,17 +1,18 @@
 import { shopifyFetch } from '../../../lib/shopify';
-import { getProductByHandle, getProducts } from '../../../lib/queries';
+import { getProductByHandle } from '../../../lib/queries';
+import AddToCartButton from '../../../components/AddToCartButton';
 import { getPakstyleProductByHandle, getPakstyleProducts } from '../../../lib/pakstyle-products';
 import ProductGrid from '../../../components/ProductGrid';
 
 export default async function ProductPage({ params }){
-  const handle = params.handle;
+  const { handle } = await params;
   
   // Try PakStyle local catalog first, then fall back to Shopify
   let product = getPakstyleProductByHandle(handle);
   
   if (!product) {
     const res = await shopifyFetch({ query: getProductByHandle, variables: { handle } });
-    product = res?.data?.productByHandle || null;
+    product = res.data.product;
   }
 
   // Related products from PakStyle catalog
@@ -36,7 +37,7 @@ export default async function ProductPage({ params }){
           <p className="text-xl mt-2">{product.priceRange?.minVariantPrice?.amount} {product.priceRange?.minVariantPrice?.currencyCode}</p>
           <div className="mt-4" dangerouslySetInnerHTML={{__html:product.descriptionHtml}} />
           <div className="mt-6">
-            <button className="btn-accent">Add to cart</button>
+            <AddToCartButton product={product} className="btn-accent">Add to cart</AddToCartButton>
           </div>
         </div>
       </div>

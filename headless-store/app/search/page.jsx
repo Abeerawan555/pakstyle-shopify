@@ -3,7 +3,8 @@ import { searchProducts } from '../../lib/queries';
 import ProductGrid from '../../components/ProductGrid';
 
 export default async function SearchPage({ searchParams }){
-  const q = searchParams?.q?.trim() || '';
+  const { q: query } = await searchParams;
+  const q = typeof query === 'string' ? query.trim() : '';
 
   if (!q) {
     return (

@@ -1,93 +1,44 @@
 'use client';
-import React, { createContext, useEffect, useState } from 'react';
-import { shopifyFetch } from '../lib/shopify';
-import { createCart, addCartLines, getCart, updateCartLines, removeCartLines } from '../lib/queries';
+import { createContext, useEffect, useState } from 'react';
+import { createCartController, initialCartState } from '../lib/cart.mjs';
 
 export const CartContext = createContext({});
 
-export function CartProvider({ children }){
-  const [cartId, setCartId] = useState(null);
-  const [cart, setCart] = useState(null);
-  const [loading, setLoading] = useState(false);
-
-  useEffect(()=>{
-    const id = typeof window !== 'undefined' ? window.localStorage.getItem('pak_cart_id') : null;
-    if (id) setCartId(id);
-  },[]);
-
-  useEffect(()=>{
-    if (!cartId) return;
-    async function load(){
-      setLoading(true);
-      const res = await shopifyFetch({ query: getCart, variables: { id: cartId } });
-      setCart(res?.data?.cart || null);
-      setLoading(false);
+async function requestCart(input) {
+  const run = async () => {
+    const body = { ...input };
+    if (input.action === 'load') {
+      // One-time migration from the previous browser storage format.
+      try { body.legacyId = localStorage.getItem('pak_cart_id'); } catch {}
     }
-    load();
-  },[cartId]);
-
-  async function createLocalCart(){
-    const res = await shopifyFetch({ query: createCart, variables: { input: {} } });
-    const id = res?.data?.cartCreate?.cart?.id;
-    if (id){
-      setCartId(id);
-      if (typeof window !== 'undefined') window.localStorage.setItem('pak_cart_id', id);
-      return id;
+    const response = await fetch('/api/cart', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-PakStyle-Cart': '1' },
+      body: JSON.stringify(body),
+      cache: 'no-store',
+    });
+    const result = await response.json();
+    if (!response.ok || !Object.hasOwn(result, 'cart')) {
+      return { error: result.error || 'FAILED' };
     }
-    return null;
-  }
+    if (body.legacyId) {
+      try { localStorage.removeItem('pak_cart_id'); } catch {}
+    }
+    return result;
+  };
 
-  async function ensureCart(){
-    if (!cartId) return await createLocalCart();
-    return cartId;
-  }
+  // Serialize operations across same-origin tabs when Web Locks are available.
+  return navigator.locks ? navigator.locks.request('pakstyle-cart', run) : run();
+}
 
-  async function addItem(variantId, quantity=1){
-    setLoading(true);
-    const id = await ensureCart();
-    const variables = { cartId: id, lines: [{ merchandiseId: variantId, quantity }] };
-    const res = await shopifyFetch({ query: addCartLines, variables });
-    const newCart = res?.data?.cartLinesAdd?.cart;
-    setCart(newCart);
-    setLoading(false);
-    return newCart;
-  }
+export function CartProvider({ children }) {
+  const [state, setState] = useState(initialCartState);
+  const [controller] = useState(() => createCartController(requestCart, setState));
 
-  async function updateQuantity(lineId, quantity){
-    setLoading(true);
-    const variables = { cartId, lines: [{ id: lineId, quantity }] };
-    const res = await shopifyFetch({ query: updateCartLines, variables });
-    const newCart = res?.data?.cartLinesUpdate?.cart;
-    setCart(newCart);
-    setLoading(false);
-    return newCart;
-  }
-
-  async function removeItem(lineId){
-    setLoading(true);
-    const variables = { cartId, lineIds: [lineId] };
-    const res = await shopifyFetch({ query: removeCartLines, variables });
-    const newCart = res?.data?.cartLinesRemove?.cart;
-    setCart(newCart);
-    setLoading(false);
-    return newCart;
-  }
-
-  async function clearCart(){
-    if (!cart?.lines?.length) return;
-    const lineIds = cart.lines.map(l=>l.id);
-    setLoading(true);
-    await shopifyFetch({ query: removeCartLines, variables: { cartId, lineIds } });
-    setCart(null);
-    if (typeof window !== 'undefined') window.localStorage.removeItem('pak_cart_id');
-    setCartId(null);
-    setLoading(false);
-  }
-
-  const itemCount = cart?.lines?.reduce((s,l)=>s + (l.quantity || 0), 0) || 0;
+  useEffect(() => { controller.load(); }, [controller]);
 
   return (
-    <CartContext.Provider value={{ cartId, cart, addItem, updateQuantity, removeItem, clearCart, itemCount, loading }}>
+    <CartContext.Provider value={{ ...state, ...controller }}>
       {children}
     </CartContext.Provider>
   );

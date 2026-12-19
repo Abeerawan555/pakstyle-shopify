@@ -4,7 +4,7 @@ A fully custom enterprise-grade Shopify store built from scratch.
 Built by Abeer Awan — Frontend & Shopify Developer
 
 ## Live Links
-- 🌐 Headless Frontend: https://pakstyle-store-nine.vercel.app
+- 🌐 Headless Frontend: https://pakstyle-shopify.vercel.app/
 - 🛍️ Shopify Theme: https://pakstyle-dev.myshopify.com/?preview_theme_id=152135794871
 - 📦 GitHub: https://github.com/abeerdeveloper/pakstyle-shopify
 
@@ -13,7 +13,7 @@ PakStyle is a complete end-to-end Shopify project with a native theme, a headles
 
 ## Tech Stack
 - Shopify Liquid, Online Store 2.0, Shopify CLI
-- React.js, Next.js 14, Tailwind CSS
+- React 19, Next.js 16, Tailwind CSS 3
 - Node.js, Express.js
 - Shopify Admin API, Storefront API, GraphQL
 - Vercel (headless deployment)
@@ -21,7 +21,7 @@ PakStyle is a complete end-to-end Shopify project with a native theme, a headles
 
 ## Project Structure
 - `/theme` — Shopify theme source with Liquid templates, sections, snippets, assets, and storefront configuration.
-- `/headless-store` — Next.js 14 App Router storefront connected to Shopify Storefront API.
+- `/headless-store` — Next.js 16 App Router storefront connected to Shopify Storefront API.
 - `/shopify-app` — Custom Node.js / Express Shopify app with admin KPI dashboard, bulk product tag editor, stock alerts, and discount generator.
 - `/docs` — Documentation, setup instructions, feature reference, and deployment notes.
 
@@ -32,15 +32,14 @@ PakStyle is a complete end-to-end Shopify project with a native theme, a headles
 3. Use `shopify theme serve` for local theme preview.
 
 ### Headless Store
-1. Copy `.env.example` to `.env.local` inside `/headless-store`.
-2. Set `NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN=pakstyle-dev.myshopify.com`.
-3. Set `NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN` with a valid storefront token.
-4. Run `npm install` and `npm run dev`.
+1. Use Node.js 24 LTS or Node.js 22.18+ on the 22.x line. In `headless-store`, copy `.env.example` to `.env.local` on first setup.
+2. Set `SHOPIFY_STORE_DOMAIN` and `SHOPIFY_STOREFRONT_ACCESS_TOKEN`. Both stay on the Next.js server.
+3. Run `npm ci`, `npm test` and `npm run dev`.
 
 ### Shopify App
-1. Copy `.env.example` to `.env` inside `/shopify-app`.
-2. Set `SHOP`, `SHOPIFY_ADMIN_ACCESS_TOKEN`, and optional API credentials.
-3. Run `npm install` and `npm start`.
+1. In `shopify-app`, copy `.env.example` to `.env` on first setup.
+2. Configure the Admin API credential and a separate local login as described in [Setup](docs/SETUP.md).
+3. Run `npm ci`, `npm test` and `npm start`. The admin is restricted to loopback and defaults to read-only access.
 
 ## Features Built
 - Custom Shopify theme with sections, product pages, collection templates, cart drawer, and responsive design.

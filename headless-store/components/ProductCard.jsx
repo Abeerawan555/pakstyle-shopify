@@ -1,11 +1,10 @@
 'use client';
 import Link from 'next/link';
-import { useContext, useState } from 'react';
+import { useState } from 'react';
 import { Heart } from 'lucide-react';
-import { CartContext } from '../context/CartContext';
+import AddToCartButton from './AddToCartButton';
 
 export default function ProductCard({ product, badge }){
-  const { addItem } = useContext(CartContext);
   const [imageError, setImageError] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
   
@@ -46,12 +45,9 @@ export default function ProductCard({ product, badge }){
         </Link>
         <div className="product-card-price">{price} {currency}</div>
         <div style={{marginTop:'auto'}}>
-          <button
-            className="product-card-button"
-            onClick={()=>addItem(product.variants.edges[0].node.id || product.id, 1)}
-          >
+          <AddToCartButton product={product} className="product-card-button">
             Add to Cart
-          </button>
+          </AddToCartButton>
         </div>
       </div>
     </div>

@@ -1199,4 +1199,23 @@ button, input, textarea, select {
     gap: 12px;
     align-items: flex-start;
   }
+
+  .payment-icons {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-story-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brand-story-content {
+    padding-inline: 24px;
+  }
+
+  .brand-story-title {
+    font-size: min(36px, 7.5vw);
+  }
 }

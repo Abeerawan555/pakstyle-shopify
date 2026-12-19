@@ -4,7 +4,7 @@ import { getCollectionByHandle, getProducts } from '../../../lib/queries';
 import ProductGrid from '../../../components/ProductGrid';
 
 export default async function CollectionPage({ params }){
-  const handle = params.handle;
+  const { handle } = await params;
   const res = await shopifyFetch({ query: getCollectionByHandle, variables: { handle, first: 24 } });
   const collection = res?.data?.collection || null;
 
