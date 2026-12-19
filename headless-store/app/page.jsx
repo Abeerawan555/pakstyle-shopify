@@ -8,6 +8,7 @@ import { getCatalog } from '../lib/products';
 import ProductGrid from '../components/ProductGrid';
 import Hero from '../components/Hero';
 import Reveal from '../components/Reveal';
+import RecentlyViewed from '../components/RecentlyViewed';
 
 function Heading({ children, href, link }) {
   return <div className="section-title"><h2>{children}</h2>
@@ -53,6 +54,7 @@ export default function HomePage() {
       <Heading href="/products" link="Shop all">The PakStyle picks</Heading>
       <Suspense fallback={<ShelfLoading />}><Shelf offset={4} /></Suspense>
     </Reveal>
+    <RecentlyViewed wrap/>
     <Reveal className="heritage section" id="heritage">
       <div className="craft"><Image src="/editorial/craft.webp" alt="A textile artisan embroidering a floral motif by hand" fill unoptimized /></div>
       <div className="story">
@@ -60,7 +62,7 @@ export default function HomePage() {
         <h2>From Pakistan,<br/>with pride<span>.</span></h2>
         <p>The painted panels of a truck. The curve of an Urdu letter. The gold thread along a kurta collar.</p>
         <p>PakStyle brings these details of Pakistani life into everyday menswear, from the hoodie you reach for on the weekend to the waistcoat you wear to a wedding.</p>
-        <Link className="text-link" href="/products">Explore the collection <ArrowRight size={18}/></Link>
+        <Link className="text-link" href="/about">Read our story <ArrowRight size={18}/></Link>
       </div>
     </Reveal>
   </>;

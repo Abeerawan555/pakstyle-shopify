@@ -1,12 +1,12 @@
 export default function SizeGuide() {
   return <div className="guide">
-    <h2>Size guide</h2>
-    <p>Use these approximate body measurements as a starting point. Garment measurements and fits vary by style.</p>
-    <table>
-      <thead><tr><th>Size</th><th>Chest (in)</th><th>Waist (in)</th></tr></thead>
-      <tbody>{[['S', '36–38', '28–30'], ['M', '38–40', '31–33'], ['L', '40–42', '34–36'], ['XL', '42–44', '37–39']]
-        .map(([size, chest, waist]) => <tr key={size}><th>{size}</th><td>{chest}</td><td>{waist}</td></tr>)}</tbody>
-    </table>
-    <p>Measure around the fullest part of your chest and your natural waist, keeping the tape level.</p>
+    <h2>How to measure</h2>
+    <p>Preview sizes run from S to XL. Exact measurements haven’t been confirmed for these styles.</p>
+    <dl>
+      <dt>Chest</dt><dd>Wrap a tape around the fullest part of your chest. Keep it level across your back.</dd>
+      <dt>Waist</dt><dd>Measure around your natural waist, leaving room to breathe.</dd>
+      <dt>Inside leg</dt><dd>Use a pair of trousers you like. Measure along the inside seam from the crotch to the hem.</dd>
+    </dl>
+    <p>For a fit question, email <a href="mailto:support@pakstyle.pk">support@pakstyle.pk</a> with the style name.</p>
   </div>;
 }

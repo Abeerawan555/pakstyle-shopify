@@ -79,6 +79,19 @@ test('collection route resolves the requested handle', async () => {
   await page('/collections/sample-collection', 'Sample collection');
 });
 
+test('preview products link to complementary looks and support demo-only shopping', async () => {
+  await page('/products/truck-art-bomber-jacket', 'Complete the look');
+  await page('/products/classic-white-kurta-pajama', 'Add to demo bag');
+  await page('/cart', 'No checkout, payments or orders.');
+});
+
+test('studio and help pages render without unverified policy or size promises', async () => {
+  await page('/about', 'About PakStyle');
+  await page('/size-guide', 'How to measure');
+  await page('/shipping-returns', 'Before you shop');
+  await page('/faqs', 'Can I order a preview piece?');
+});
+
 test('search resolves encoded, empty and repeated query parameters', async () => {
   await page('/search?q=%20truck%20%26%20hoodie%20', 'Truck Art Streetwear Hoodie');
   await page('/search?q=%20shirt%20%26%20scarf%20', 'No matching pieces');

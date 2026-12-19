@@ -2,18 +2,20 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useContext, useEffect, useState, useRef } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { Search, Heart, ShoppingBag, Menu, ChevronDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { CartContext } from '../context/CartContext';
 import { useWishlist } from '../context/Wishlist';
 import { categories } from '../lib/catalog.mjs';
 import Dialog from './Dialog';
+import SearchBar from './SearchBar';
+import { useShopping } from '../context/Shopping';
 
 const nav = [
   ['New Arrivals', '/collections/new-arrivals'],
   ['Streetwear', '/collections/streetwear'],
   ['Traditional Wear', '/collections/traditional-wear'],
-  ['Our Story', '/#heritage'],
+  ['Our Story', '/about'],
 ];
 
 export default function Header() {
@@ -21,12 +23,13 @@ export default function Header() {
   const { saved } = useWishlist();
   const [panel, setPanel] = useState('');
   const pathname = usePathname();
-  const router = useRouter();
+  const { demo, setPanel: show } = useShopping();
   const shop = useRef(null);
   function close() { setPanel(''); }
   useEffect(() => {
     const outside = e => { if (!shop.current?.contains(e.target)) setPanel(v => v === 'shop' ? '' : v); };
-    const escape = e => { if (e.key === 'Escape') close(); };
+    // Native dialogs handle their own Escape key, including nested search suggestions.
+    const escape = e => { if (e.key === 'Escape') setPanel(v => v === 'shop' ? '' : v); };
     document.addEventListener('pointerdown', outside);
     document.addEventListener('focusin', outside);
     document.addEventListener('keydown', escape);
@@ -37,11 +40,6 @@ export default function Header() {
     };
   }, []);
   useEffect(close, [pathname]);
-  function search(event) {
-    event.preventDefault();
-    const q = new FormData(event.currentTarget).get('q').trim();
-    if (q) { close(); router.push('/search?q=' + encodeURIComponent(q)); }
-  }
   const logo = <Link href="/" className="logo" aria-label="PakStyle home" onClick={close}>
     <Image src="/pakstyle-logo.svg" alt="PakStyle" width={210} height={50} unoptimized />
   </Link>;
@@ -69,27 +67,23 @@ export default function Header() {
           <button className="icon" aria-label="Search" onClick={() => setPanel('search')}><Search /></button>
           <Link className="icon" href="/wishlist" aria-label="Wishlist"><Heart />
             {!!saved?.length && <span className="count">{saved.length}</span>}</Link>
-          <Link className="icon" href="/cart" aria-label="Cart"><ShoppingBag />
-            {itemCount > 0 && <span className="count">{itemCount}</span>}</Link>
+          <button className="icon" aria-label="Shopping bag" aria-haspopup="dialog" onClick={() => { close(); show('bag'); }}>
+            <ShoppingBag />
+            {(demo.count || itemCount) > 0 && <span className="count">{demo.count || itemCount}</span>}
+          </button>
         </div>
       </div>
       {panel === 'menu' && <Dialog label="Navigation" type="drawer" close={close}>
         {logo}
         <nav aria-label="Mobile" onClick={close}>
           {[['Shop all', '/products'], nav[0], ...categories.map(([id, name]) => [name, '/collections/' + id]),
-            nav[3], ['Wishlist', '/wishlist'], ['Contact', '/contact']].map(([label, href]) =>
+            nav[3], ['Wishlist', '/wishlist'], ['Size guide', '/size-guide'], ['Contact', '/contact']].map(([label, href]) =>
             <Link href={href} key={label}>{label} <ArrowUpRight size={19}/></Link>)}
         </nav>
       </Dialog>}
       {panel === 'search' && <Dialog label="Search" type="search-panel" close={close}>
         <h2>Search PakStyle</h2>
-        <form className="search-form" onSubmit={search}>
-          <Search size={20}/><input type="search" name="q" aria-label="Search products" maxLength={120} placeholder="Search the collection" required />
-          <button className="icon" aria-label="Show results"><ArrowRight /></button>
-        </form>
-        <p className="small-title">Explore</p>
-        <div className="chips">{['Truck art', 'Kurta', 'Hoodie', 'Joggers'].map(q =>
-          <Link href={'/search?q=' + encodeURIComponent(q)} key={q} onClick={close}>{q}</Link>)}</div>
+        <SearchBar close={close}/>
       </Dialog>}
     </header>
   </>;

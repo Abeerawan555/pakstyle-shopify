@@ -28,10 +28,11 @@ export default function Footer() {
       <div><h3>Shop</h3><Link href="/products">All products</Link>
         {collections.map(([id, label]) => <Link key={id} href={'/collections/' + id}>{label}</Link>)}</div>
       <div><h3>Explore</h3>
-        <Link href="/#heritage">Our story</Link><Link href="/search">Search</Link>
+        <Link href="/about">About us</Link><Link href="/search">Search</Link>
         <Link href="/wishlist">Wishlist</Link><Link href="/cart">Shopping bag</Link></div>
-      <div><h3>Customer care</h3><Link href="/contact">Contact us</Link><Link href="/contact#faq">FAQs</Link>
-        <Link href="/contact#sizing">Size guide</Link><a href={'mailto:' + email}>{email}</a></div>
+      <div><h3>Customer care</h3><Link href="/contact">Contact us</Link><Link href="/faqs">FAQs</Link>
+        <Link href="/size-guide">Size guide</Link><Link href="/shipping-returns">Shipping &amp; returns</Link>
+        <a href={'mailto:' + email}>{email}</a></div>
     </div>
     <div className="wrap fine-print"><span>© {new Date().getFullYear()} PakStyle</span><span>Pakistan · USD $</span>
       <a href="#top">Back to top <ArrowUp size={15}/></a></div>

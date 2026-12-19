@@ -1,9 +1,10 @@
 'use client';
 import { useContext } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Minus, Plus, ShoppingBag } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 import { CartContext } from '../../context/CartContext';
 import { money } from '../../lib/catalog.mjs';
+import { DemoBag } from '../../components/CartDrawer';
 
 export default function CartPage() {
   const { cart, updateQuantity, removeItem, loading, error, load } = useContext(CartContext);
@@ -11,8 +12,10 @@ export default function CartPage() {
   return <div className="wrap page bag" aria-busy={loading}>
     <p className="crumb"><Link href="/">Home</Link> / Cart</p>
     <h1>Shopping bag<span>.</span></h1>
-    {error && <p role="alert">{error} <button disabled={loading} onClick={load}>Refresh cart</button></p>}
-    {cart?.lines?.length ? <div className="bag-grid">
+    <DemoBag/>
+    {error && <p role="alert">Shopify bag · {error} <button disabled={loading} onClick={load}>Refresh cart</button></p>}
+    {!!cart?.lines?.length && <section id="shopify-bag" className="section"><h2>Shopify bag</h2>
+      <div className="bag-grid">
       <div>{cart.lines.map(line => <article key={line.id}>
         <div><strong>{line.merchandise?.product?.title}</strong><p>{line.merchandise?.title}</p></div>
         <div className="quantities">
@@ -23,11 +26,8 @@ export default function CartPage() {
         </div>
       </article>)}</div>
       <div className="summary">{subtotal && <p>Subtotal <strong>{money(subtotal.amount, subtotal.currencyCode)} {subtotal.currencyCode}</strong></p>}
-        {cart.checkoutUrl && !loading && !error && <a href={cart.checkoutUrl} className="button">Checkout <ArrowRight size={18}/></a>}
+        <p>Checkout is disabled on this storefront.</p>
       </div>
-    </div> : loading ? <p role="status" className="empty">Loading bag…</p> : !error && <div className="empty">
-      <ShoppingBag/><h2>Your bag is empty</h2><p>Explore the latest collection or revisit your wishlist.</p>
-      <Link href="/products" className="button">Shop all <ArrowRight size={18}/></Link><Link className="text-link" href="/wishlist">View wishlist</Link>
-    </div>}
+    </div></section>}
   </div>;
 }

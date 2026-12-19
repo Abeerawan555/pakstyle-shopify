@@ -1,6 +1,10 @@
 import '@fontsource/anton/latin-400.css';
 import '@fontsource-variable/dm-sans';
 import './globals.css';
+import './shopping.css';
+import ShoppingProvider from '../context/Shopping';
+import ShoppingOverlays from '../components/CartDrawer';
+import { getCatalog } from '../lib/products';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { CartProvider } from '../context/CartContext';
@@ -12,13 +16,15 @@ export const metadata = {
   icons: { icon: '/favicon.ico', apple: '/icon.png' },
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const items = await getCatalog();
   return <html lang="en"><body id="top">
     <a className="skip" href="#main">Skip to content</a>
-    <CartProvider><WishlistProvider>
+    <CartProvider><ShoppingProvider items={items}><WishlistProvider>
       <Header />
       <main id="main">{children}</main>
       <Footer />
-    </WishlistProvider></CartProvider>
+      <ShoppingOverlays/>
+    </WishlistProvider></ShoppingProvider></CartProvider>
   </body></html>;
 }

@@ -1,14 +1,9 @@
 import Link from 'next/link';
-import { ArrowUpRight, Plus } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import SizeGuide from '../../components/SizeGuide';
+import FAQs from '../../components/FAQs';
 
 export const metadata = { title: 'Contact' };
-const faqs = [
-  ['Can I order a preview piece?', 'Preview styles are here to explore. Ordering is disabled until they are published and available. Save a favourite to your wishlist to find it again.'],
-  ['Where are my favourites saved?', 'Your wishlist is stored in this browser on this device. Clearing your site data also clears your wishlist.'],
-  ['Which currency do you use?', 'Our collection is priced in US dollars (USD).'],
-  ['How do I ask about a particular piece?', 'Include the product name and your usual size in an email to the studio.'],
-];
 
 export default function Contact() {
   return <div className="wrap page contact">
@@ -19,8 +14,7 @@ export default function Contact() {
         <a className="text-link" href="mailto:support@pakstyle.pk">support@pakstyle.pk <ArrowUpRight size={20}/></a>
       </div>
       <div>
-        <section id="faq"><h2>Frequently asked</h2>{faqs.map(([q, a]) =>
-          <details key={q}><summary>{q}<Plus/></summary><p>{a}</p></details>)}</section>
+        <section id="faq"><h2>Frequently asked</h2><FAQs limit={3}/><Link className="text-link" href="/faqs">All FAQs <ArrowUpRight size={17}/></Link></section>
         <section id="sizing"><SizeGuide /></section>
       </div>
     </div>
