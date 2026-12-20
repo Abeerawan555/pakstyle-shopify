@@ -1,57 +1,50 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PakStyle — Products</title>
-  <link rel="stylesheet" href="/public/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PakStyle Admin</title>
+  <link rel="icon" href="/public/pakstyle.svg">
+  <link rel="stylesheet" href="/public/styles.css">
+  <script defer src="/public/report.js"></script>
+  <script defer src="/public/admin.js"></script>
+  <script defer src="/public/products.js"></script>
 </head>
-<body>
-  <main class="container">
-    <header>
-      <h1>Products — Bulk Tag Editor</h1>
-      <nav>
-        <a href="/dashboard">Dashboard</a> · <a href="/discounts">Discounts</a>
-      </nav>
-    </header>
-
-    <section class="card">
-      <h2>Bulk Tag Products</h2>
-      <form id="tagForm">
-        <label>Product IDs (comma separated)</label>
-        <input id="productIds" placeholder="123,456,789" />
-        <label>Tag</label>
-        <input id="tag" placeholder="New-Tag" />
-        <button type="submit">Apply Tag</button>
-      </form>
-      <pre id="tagResult"></pre>
-    </section>
-
-    <section class="card">
-      <h2>Low Stock Alerts</h2>
-      <label>Threshold</label>
-      <input id="threshold" type="number" value="5" />
-      <button id="checkLow">Check</button>
-      <pre id="lowResult"></pre>
-    </section>
+<body data-page="products">
+  <a class="skip" href="#main">Skip to content</a>
+  <aside id="sidebar" aria-label="Workspace"></aside>
+  <div id="bar"></div>
+  <main id="main">
+    <header id="heading"></header>
+    <div id="feedback" role="status"></div>
+    <div id="content" hidden>
+      <section class="card" id="catalog">
+        <div class="filters">
+          <label class="search"><span class="sr">Search catalog</span><input id="search" type="search" placeholder="Product, tag or SKU" maxlength="150"></label>
+          <label><span class="sr">Product status</span><select id="status"><option value="">All statuses</option></select></label>
+          <label><span class="sr">Stock level</span><select id="level">
+            <option value="">All stock</option><option value="alerts">At or below threshold</option>
+            <option value="healthy">In stock</option><option value="low">Low stock</option><option value="out">Out of stock</option>
+            <option value="untracked">Untracked</option><option value="unknown">Unknown</option>
+          </select></label>
+          <button class="link" id="reset">Reset</button>
+        </div>
+        <div class="subrow"><div id="total" role="status"></div><div id="edit"></div></div>
+        <div id="rows"></div>
+        <footer id="pages"></footer>
+      </section>
+      <dialog id="editor" aria-labelledby="editorTitle">
+        <div class="section-head"><h2 id="editorTitle">Edit product tags</h2><button id="cancel" aria-label="Close editor">Close</button></div>
+        <form id="tagForm">
+          <label>Action<select name="action"><option value="add">Add tag</option><option value="remove">Remove tag</option></select></label>
+          <label>Tag<input required name="tag" maxlength="100" placeholder="One tag, without commas"></label>
+          <div id="review" aria-live="polite"></div>
+          <p class="note" id="tagLock"></p>
+          <button class="primary" type="submit">Apply changes</button>
+        </form>
+      </dialog>
+    </div>
+    <noscript>Enable JavaScript to use the local dashboard.</noscript>
   </main>
-
-  <script>
-    document.getElementById('tagForm').addEventListener('submit', async (e)=>{
-      e.preventDefault();
-      const ids = document.getElementById('productIds').value.split(',').map(s=>s.trim()).filter(Boolean);
-      const tag = document.getElementById('tag').value.trim();
-      const res = await fetch('/api/products/bulk-tag', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({productIds: ids, tag})});
-      const data = await res.json();
-      document.getElementById('tagResult').textContent = JSON.stringify(data, null, 2);
-    });
-
-    document.getElementById('checkLow').addEventListener('click', async ()=>{
-      const threshold = document.getElementById('threshold').value || 5;
-      const res = await fetch('/api/products/low-stock?threshold='+encodeURIComponent(threshold));
-      const data = await res.json();
-      document.getElementById('lowResult').textContent = JSON.stringify(data, null, 2);
-    });
-  </script>
 </body>
 </html>

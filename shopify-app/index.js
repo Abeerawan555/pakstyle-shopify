@@ -2,7 +2,7 @@ const express = require('express');
 const path = require('node:path');
 const { config } = require('dotenv');
 const { readConfig, protectLocalAdmin } = require('./security');
-const { createAdminClient } = require('./lib/admin');
+const { createAdminClient, AdminError } = require('./lib/admin');
 const dashboard = require('./routes/dashboard');
 const products = require('./routes/products');
 const discounts = require('./routes/discounts');
@@ -32,6 +32,7 @@ function createApp(env, request) {
     if (res.headersSent) return res.end();
     if (error.type === 'entity.too.large') return res.status(413).json({ error: 'Request too large.' });
     if (error.type === 'entity.parse.failed') return res.status(400).json({ error: 'Invalid JSON.' });
+    if (error instanceof AdminError) return res.status(error.status).json({ error: error.message });
     res.status(502).json({ error: 'The admin request could not be completed.' });
   });
   return app;

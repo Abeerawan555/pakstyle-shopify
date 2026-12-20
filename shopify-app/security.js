@@ -9,17 +9,18 @@ function readConfig(env) {
       !username || !/^[\w.-]{1,64}$/.test(username) ||
       !password || !/^[!-~]{24,256}$/.test(password) || password === token ||
       !['viewer', 'operator'].includes(role) ||
+      !['true', 'false'].includes(env.ADMIN_WRITES_ENABLED ?? 'false') ||
       !Number.isInteger(port) || port < 1 || port > 65535) {
     throw new Error('Invalid local admin configuration.');
   }
-  return { shop, token, username, password, role, port };
+  return { shop, token, username, password, role, port, writes: env.ADMIN_WRITES_ENABLED === 'true' };
 }
 
 function digest(value) {
   return createHash('sha256').update(value).digest();
 }
 
-function protectLocalAdmin({ username, password, role }) {
+function protectLocalAdmin({ username, password, role, writes }) {
   const expected = digest('Basic ' + Buffer.from(username + ':' + password).toString('base64'));
   let failures = 0;
   let resetAt = 0;
@@ -30,7 +31,8 @@ function protectLocalAdmin({ username, password, role }) {
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',
       'Referrer-Policy': 'no-referrer',
-      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      'Content-Security-Policy': "default-src 'self'; img-src 'self' https://cdn.shopify.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      'Cross-Origin-Resource-Policy': 'same-origin',
     });
 
     const host = req.get('host');
@@ -61,6 +63,10 @@ function protectLocalAdmin({ username, password, role }) {
     }
     if (write && !req.is('application/json')) {
       return res.status(415).json({ error: 'JSON required.' });
+    }
+    res.locals.access = { role, writes: role === 'operator' && writes };
+    if (write && !res.locals.access.writes) {
+      return res.status(403).json({ error: 'Shopify writes are disabled on this server.' });
     }
     next();
   };

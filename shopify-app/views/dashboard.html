@@ -1,40 +1,31 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PakStyle — Dashboard</title>
-  <link rel="stylesheet" href="/public/styles.css" />
-  <style>body{background:#f8fafc}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PakStyle Admin</title>
+  <link rel="icon" href="/public/pakstyle.svg">
+  <link rel="stylesheet" href="/public/styles.css">
+  <script defer src="/public/report.js"></script>
+  <script defer src="/public/admin.js"></script>
+  <script defer src="/public/dashboard.js"></script>
 </head>
-<body>
-  <main class="container">
-    <header>
-      <h1>PakStyle Dashboard</h1>
-      <nav>
-        <a href="/products">Products</a> · <a href="/discounts">Discounts</a>
-      </nav>
-    </header>
-
-    <section id="kpis" class="grid">
-      <div class="card"> <h3>Total Orders</h3> <div id="orders">—</div> </div>
-      <div class="card"> <h3>Total Products</h3> <div id="products">—</div> </div>
-      <div class="card"> <h3>Store</h3> <div id="store">—</div> </div>
-    </section>
+<body data-page="dashboard">
+  <a class="skip" href="#main">Skip to content</a>
+  <aside id="sidebar" aria-label="Workspace"></aside>
+  <div id="bar"></div>
+  <main id="main">
+    <header id="heading"></header>
+    <div id="feedback" role="status"></div>
+    <div id="content" hidden>
+      <section class="metrics" aria-label="Catalog totals" id="metrics"></section>
+      <div class="split">
+        <section class="card" id="attention"></section>
+        <section class="card" id="health"></section>
+      </div>
+      <section class="card access" id="access"></section>
+    </div>
+    <noscript>Enable JavaScript to use the local dashboard.</noscript>
   </main>
-
-  <script>
-    async function loadKPIs(){
-      try{
-        const res = await fetch('/api/dashboard');
-        const data = await res.json();
-        const k = data.kpis || {};
-        document.getElementById('orders').textContent = k.orders && k.orders.totalCount != null ? k.orders.totalCount : 'n/a';
-        document.getElementById('products').textContent = k.products && k.products.totalCount != null ? k.products.totalCount : 'n/a';
-        document.getElementById('store').textContent = (k.shop && k.shop.name) || (k.shop && k.shop.myshopifyDomain) || 'n/a';
-      }catch(e){ console.error(e); }
-    }
-    loadKPIs();
-  </script>
 </body>
 </html>

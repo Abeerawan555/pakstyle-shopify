@@ -1,45 +1,42 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PakStyle — Discounts</title>
-  <link rel="stylesheet" href="/public/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PakStyle Admin</title>
+  <link rel="icon" href="/public/pakstyle.svg">
+  <link rel="stylesheet" href="/public/styles.css">
+  <script defer src="/public/report.js"></script>
+  <script defer src="/public/admin.js"></script>
+  <script defer src="/public/discounts.js"></script>
 </head>
-<body>
-  <main class="container">
-    <header>
-      <h1>Discounts</h1>
-      <nav>
-        <a href="/dashboard">Dashboard</a> · <a href="/products">Products</a>
-      </nav>
-    </header>
-
-    <section class="card">
-      <h2>Generate Discount Code</h2>
-      <form id="discountForm">
-        <label>Prefix</label>
-        <input id="prefix" value="PAK" />
-        <label>Value</label>
-        <input id="value" value="10.0" />
-        <label>Type</label>
-        <select id="type"><option value="fixed_amount">Fixed Amount</option><option value="percentage">Percentage</option></select>
-        <button type="submit">Generate</button>
-      </form>
-      <pre id="discountResult"></pre>
-    </section>
+<body data-page="discounts">
+  <a class="skip" href="#main">Skip to content</a>
+  <aside id="sidebar" aria-label="Workspace"></aside>
+  <div id="bar"></div>
+  <main id="main">
+    <header id="heading"></header>
+    <div id="feedback" role="status"></div>
+    <div id="content" hidden>
+      <div class="split discount-layout">
+        <section class="card">
+          <div class="section-head"><h2>Code library</h2></div>
+          <div id="codes"></div>
+        </section>
+        <section class="card">
+          <div class="section-head"><h2>New discount</h2></div>
+          <form id="discountForm">
+            <label>Code prefix<input name="prefix" required maxlength="20" pattern="[A-Za-z0-9\-]{1,20}" placeholder="PAK" title="Use letters, numbers and hyphens"></label>
+            <label>Type<select name="type"><option value="percentage">Percentage</option><option value="fixed_amount">Fixed amount</option></select></label>
+            <label id="amount"><span>Value (%)</span><input name="value" type="number" min="0.01" step="0.01" inputmode="decimal" required></label>
+            <div id="preview" aria-live="polite"></div>
+            <p class="note" id="discountLock"></p>
+            <button class="primary" type="submit">Create discount</button>
+          </form>
+        </section>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to use the local dashboard.</noscript>
   </main>
-
-  <script>
-    document.getElementById('discountForm').addEventListener('submit', async (e)=>{
-      e.preventDefault();
-      const prefix = document.getElementById('prefix').value;
-      const value = document.getElementById('value').value;
-      const type = document.getElementById('type').value;
-      const res = await fetch('/api/discounts/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ prefix, value, type })});
-      const data = await res.json();
-      document.getElementById('discountResult').textContent = JSON.stringify(data, null, 2);
-    });
-  </script>
 </body>
 </html>
