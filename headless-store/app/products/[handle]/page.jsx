@@ -1,3 +1,4 @@
+import { pageMetadata, productDescription, productSchema, jsonLd } from '../../../lib/seo.mjs';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { shopifyFetch } from '../../../lib/shopify';
@@ -11,8 +12,8 @@ import { recommendations } from '../../../lib/shopping.mjs';
 export async function generateMetadata({ params }) {
   const { handle } = await params;
   const item = (await getCatalog()).find(p => p.handle === handle);
-  if (item) return { title: item.title, description: item.description };
-  return { title: 'Product' };
+  if (item) return pageMetadata('/products/' + handle, item.title, productDescription(item), { url: item.image, alt: item.title });
+  return { title: 'Product', robots: { index: false } };
 }
 
 export default async function ProductPage({ params }) {
@@ -30,6 +31,7 @@ export default async function ProductPage({ params }) {
   }
   const { look, related } = recommendations(items, item);
   return <div className="wrap page pdp">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(productSchema(item)) }}/>
     <ProductDetails item={item} key={handle} />
     <section className="section look">
       <div className="section-title"><h2>Complete the look</h2></div>

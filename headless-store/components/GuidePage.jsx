@@ -7,7 +7,7 @@ export default function GuidePage({ title, photo, children }) {
     <p className="crumb"><Link href="/">Home</Link> / {title}</p>
     <div className="guide-grid">
       <div className="guide-cover">
-        <Image src={'/editorial/' + photo + '.webp'} alt="" fill unoptimized/>
+        <Image src={'/editorial/' + photo + '.webp'} alt="" fill sizes="(max-width: 720px) 100vw, 42vw" fetchPriority="high" loading="eager"/>
         <div><p className="eyebrow">PakStyle</p><h1>{title}<span>.</span></h1></div>
       </div>
       <div className="guide-copy">

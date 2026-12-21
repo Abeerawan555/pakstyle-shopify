@@ -29,7 +29,12 @@ export default function Header() {
   useEffect(() => {
     const outside = e => { if (!shop.current?.contains(e.target)) setPanel(v => v === 'shop' ? '' : v); };
     // Native dialogs handle their own Escape key, including nested search suggestions.
-    const escape = e => { if (e.key === 'Escape') setPanel(v => v === 'shop' ? '' : v); };
+    const escape = e => {
+      if (e.key === 'Escape' && shop.current?.querySelector('.popover')) {
+        shop.current.querySelector('button').focus();
+        setPanel('');
+      }
+    };
     document.addEventListener('pointerdown', outside);
     document.addEventListener('focusin', outside);
     document.addEventListener('keydown', escape);
@@ -69,7 +74,7 @@ export default function Header() {
             {!!saved?.length && <span className="count">{saved.length}</span>}</Link>
           <button className="icon" aria-label="Shopping bag" aria-haspopup="dialog" onClick={() => { close(); show('bag'); }}>
             <ShoppingBag />
-            {(demo.count || itemCount) > 0 && <span className="count">{demo.count || itemCount}</span>}
+            {(demo.count || itemCount) > 0 && <span className="count">{demo.count + itemCount}</span>}
           </button>
         </div>
       </div>

@@ -70,6 +70,10 @@ async function page(path, expected) {
   assert.ok(!html.includes('Application error') && !html.includes('$RX('), 'Server rendering failed');
 }
 
+test('homepage renders the first campaign with the correct accessible product link', async () => {
+  await page('/', 'aria-label="View Truck Art Bomber Jacket"');
+});
+
 test('product routes await handles for local and Shopify products', async () => {
   await page('/products/royal-navy-shalwar-kameez', 'Royal Navy Shalwar Kameez');
   await page('/products/sample-shirt', 'Product fixture');

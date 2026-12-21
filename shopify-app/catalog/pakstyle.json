@@ -1,0 +1,375 @@
+{
+  "vendor": "PakStyle",
+  "currency": "USD",
+  "status": "DRAFT",
+  "inventory": {
+    "tracked": true,
+    "policy": "DENY",
+    "quantityName": "available",
+    "unitsPerVariant": 10
+  },
+  "collections": [
+    {
+      "handle": "streetwear",
+      "title": "Streetwear"
+    },
+    {
+      "handle": "traditional-wear",
+      "title": "Traditional Wear"
+    },
+    {
+      "handle": "outerwear",
+      "title": "Outerwear"
+    },
+    {
+      "handle": "bottoms",
+      "title": "Bottoms"
+    },
+    {
+      "handle": "new-arrivals",
+      "title": "New Arrivals"
+    }
+  ],
+  "products": [
+    {
+      "handle": "royal-navy-shalwar-kameez",
+      "title": "Royal Navy Shalwar Kameez",
+      "description": "Premium shalwar kameez in rich navy blue with intricate gold embroidery on the collar and cuffs. Crafted from the finest cotton-silk blend for a luxurious feel.",
+      "descriptionHtml": "<p>Premium shalwar kameez in rich navy blue with intricate gold embroidery on the collar and cuffs. Crafted from the finest cotton-silk blend for a luxurious feel.</p>",
+      "productType": "Shalwar Kameez",
+      "category": {
+        "id": "gid://shopify/TaxonomyCategory/aa-1-23-10",
+        "fullName": "Apparel & Accessories > Clothing > Traditional & Ceremonial Clothing > Salwar Kameez & Suit Sets"
+      },
+      "collections": [
+        "traditional-wear",
+        "new-arrivals"
+      ],
+      "image": {
+        "path": "/products/shalwar-kameez.png",
+        "alt": "Royal Navy Shalwar Kameez",
+        "mimeType": "image/jpeg",
+        "sha256": "d1cdce8308f76b123edf9db047bf2c8e205bf94d8053d7f1a86f51dcc6d684b0"
+      },
+      "pricePKR": 4999,
+      "priceUSD": "59.99",
+      "color": "Navy Blue",
+      "variants": [
+        {
+          "size": "S",
+          "sku": "PS-SK-NVY-S"
+        },
+        {
+          "size": "M",
+          "sku": "PS-SK-NVY-M"
+        },
+        {
+          "size": "L",
+          "sku": "PS-SK-NVY-L"
+        },
+        {
+          "size": "XL",
+          "sku": "PS-SK-NVY-XL"
+        }
+      ]
+    },
+    {
+      "handle": "truck-art-streetwear-hoodie",
+      "title": "Truck Art Streetwear Hoodie",
+      "description": "Bold streetwear hoodie featuring geometric Pakistani truck art inspired patterns in vibrant orange and teal on premium black fabric. The perfect fusion of culture and street fashion.",
+      "descriptionHtml": "<p>Bold streetwear hoodie featuring geometric Pakistani truck art inspired patterns in vibrant orange and teal on premium black fabric. The perfect fusion of culture and street fashion.</p>",
+      "productType": "Hoodie",
+      "category": {
+        "id": "gid://shopify/TaxonomyCategory/aa-1-13-13",
+        "fullName": "Apparel & Accessories > Clothing > Clothing Tops > Hoodies"
+      },
+      "collections": [
+        "streetwear",
+        "outerwear",
+        "new-arrivals"
+      ],
+      "image": {
+        "path": "/products/streetwear-hoodie.png",
+        "alt": "Truck Art Streetwear Hoodie",
+        "mimeType": "image/jpeg",
+        "sha256": "40ad6e990e19eb4b57fbf85480407b77b38ce3bdeaf94520936ca7c3c6dd0d99"
+      },
+      "pricePKR": 3499,
+      "priceUSD": "41.99",
+      "color": "Black",
+      "variants": [
+        {
+          "size": "S",
+          "sku": "PS-HD-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "PS-HD-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "PS-HD-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "PS-HD-BLK-XL"
+        }
+      ]
+    },
+    {
+      "handle": "classic-white-kurta-pajama",
+      "title": "Classic White Kurta Pajama",
+      "description": "Elegant off-white kurta pajama set with subtle hand-embroidered patterns along the neckline. Pure cotton comfort for every occasion.",
+      "descriptionHtml": "<p>Elegant off-white kurta pajama set with subtle hand-embroidered patterns along the neckline. Pure cotton comfort for every occasion.</p>",
+      "productType": "Kurta Pajama",
+      "category": {
+        "id": "gid://shopify/TaxonomyCategory/aa-1-23-7",
+        "fullName": "Apparel & Accessories > Clothing > Traditional & Ceremonial Clothing > Kurtas & Kurta Sets"
+      },
+      "collections": [
+        "traditional-wear",
+        "new-arrivals"
+      ],
+      "image": {
+        "path": "/products/kurta-white.png",
+        "alt": "Classic White Kurta Pajama",
+        "mimeType": "image/jpeg",
+        "sha256": "a4a714c7927e147da134d46025800e431bbc9cc997f885b4b1b3a955c3318bdb"
+      },
+      "pricePKR": 3999,
+      "priceUSD": "47.99",
+      "color": "Off White",
+      "variants": [
+        {
+          "size": "S",
+          "sku": "PS-KP-IVR-S"
+        },
+        {
+          "size": "M",
+          "sku": "PS-KP-IVR-M"
+        },
+        {
+          "size": "L",
+          "sku": "PS-KP-IVR-L"
+        },
+        {
+          "size": "XL",
+          "sku": "PS-KP-IVR-XL"
+        }
+      ]
+    },
+    {
+      "handle": "calligraphy-art-graphic-tee",
+      "title": "Calligraphy Art Graphic Tee",
+      "description": "Premium black oversized tee featuring bold Urdu calligraphy-inspired typography art in gold and white. A statement piece for the modern Pakistani.",
+      "descriptionHtml": "<p>Premium black oversized tee featuring bold Urdu calligraphy-inspired typography art in gold and white. A statement piece for the modern Pakistani.</p>",
+      "productType": "Graphic Tee",
+      "category": {
+        "id": "gid://shopify/TaxonomyCategory/aa-1-13-8",
+        "fullName": "Apparel & Accessories > Clothing > Clothing Tops > T-Shirts"
+      },
+      "collections": [
+        "streetwear",
+        "new-arrivals"
+      ],
+      "image": {
+        "path": "/products/graphic-tee.png",
+        "alt": "Calligraphy Art Graphic Tee",
+        "mimeType": "image/jpeg",
+        "sha256": "63295ae24c8e4216cb874fe2a759da1cd712943b94346d29f7681f518be9cbc0"
+      },
+      "pricePKR": 1999,
+      "priceUSD": "23.99",
+      "color": "Black",
+      "variants": [
+        {
+          "size": "S",
+          "sku": "PS-GT-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "PS-GT-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "PS-GT-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "PS-GT-BLK-XL"
+        }
+      ]
+    },
+    {
+      "handle": "heritage-embroidered-waistcoat",
+      "title": "Heritage Embroidered Waistcoat",
+      "description": "Stunning deep maroon waistcoat with intricate gold threadwork traditional Sindhi embroidery. Perfect for weddings and formal occasions.",
+      "descriptionHtml": "<p>Stunning deep maroon waistcoat with intricate gold threadwork traditional Sindhi embroidery. Perfect for weddings and formal occasions.</p>",
+      "productType": "Waistcoat",
+      "category": {
+        "id": "gid://shopify/TaxonomyCategory/aa-1-10-6",
+        "fullName": "Apparel & Accessories > Clothing > Outerwear > Vests"
+      },
+      "collections": [
+        "traditional-wear",
+        "outerwear",
+        "new-arrivals"
+      ],
+      "image": {
+        "path": "/products/embroidered-waistcoat.png",
+        "alt": "Heritage Embroidered Waistcoat",
+        "mimeType": "image/jpeg",
+        "sha256": "d40f7317d19d8afb3e266d332a00f64b2055091f0b893c2cbe58f51c25abc938"
+      },
+      "pricePKR": 5499,
+      "priceUSD": "65.99",
+      "color": "Maroon",
+      "variants": [
+        {
+          "size": "S",
+          "sku": "PS-WC-MRN-S"
+        },
+        {
+          "size": "M",
+          "sku": "PS-WC-MRN-M"
+        },
+        {
+          "size": "L",
+          "sku": "PS-WC-MRN-L"
+        },
+        {
+          "size": "XL",
+          "sku": "PS-WC-MRN-XL"
+        }
+      ]
+    },
+    {
+      "handle": "truck-art-bomber-jacket",
+      "title": "Truck Art Bomber Jacket",
+      "description": "Pakistani-inspired bomber jacket in olive green with colorful traditional truck art embroidery patches. Where heritage meets modern streetwear.",
+      "descriptionHtml": "<p>Pakistani-inspired bomber jacket in olive green with colorful traditional truck art embroidery patches. Where heritage meets modern streetwear.</p>",
+      "productType": "Bomber Jacket",
+      "category": {
+        "id": "gid://shopify/TaxonomyCategory/aa-1-10-2-2",
+        "fullName": "Apparel & Accessories > Clothing > Outerwear > Coats & Jackets > Bomber Jackets"
+      },
+      "collections": [
+        "streetwear",
+        "outerwear",
+        "new-arrivals"
+      ],
+      "image": {
+        "path": "/products/bomber-jacket.png",
+        "alt": "Truck Art Bomber Jacket",
+        "mimeType": "image/png",
+        "sha256": "f784beccc0e7914c2215024ebb361cc9db412135afd02007e4955fe4dd671fdb"
+      },
+      "pricePKR": 6999,
+      "priceUSD": "83.99",
+      "color": "Olive Green",
+      "variants": [
+        {
+          "size": "S",
+          "sku": "PS-BJ-OLV-S"
+        },
+        {
+          "size": "M",
+          "sku": "PS-BJ-OLV-M"
+        },
+        {
+          "size": "L",
+          "sku": "PS-BJ-OLV-L"
+        },
+        {
+          "size": "XL",
+          "sku": "PS-BJ-OLV-XL"
+        }
+      ]
+    },
+    {
+      "handle": "geometric-art-joggers",
+      "title": "Geometric Art Joggers",
+      "description": "Premium streetwear joggers in charcoal grey with subtle geometric patterns inspired by Islamic art. Tapered fit with elastic cuffs for maximum comfort.",
+      "descriptionHtml": "<p>Premium streetwear joggers in charcoal grey with subtle geometric patterns inspired by Islamic art. Tapered fit with elastic cuffs for maximum comfort.</p>",
+      "productType": "Joggers",
+      "category": {
+        "id": "gid://shopify/TaxonomyCategory/aa-1-12-7",
+        "fullName": "Apparel & Accessories > Clothing > Pants > Joggers"
+      },
+      "collections": [
+        "streetwear",
+        "bottoms",
+        "new-arrivals"
+      ],
+      "image": {
+        "path": "/products/jogger-pants.png",
+        "alt": "Geometric Art Joggers",
+        "mimeType": "image/jpeg",
+        "sha256": "6d7d35f953c32f8d390abbf1287ee2e4e266056099b416b08b0bb48910947abf"
+      },
+      "pricePKR": 2799,
+      "priceUSD": "33.99",
+      "color": "Charcoal Grey",
+      "variants": [
+        {
+          "size": "S",
+          "sku": "PS-JG-CHR-S"
+        },
+        {
+          "size": "M",
+          "sku": "PS-JG-CHR-M"
+        },
+        {
+          "size": "L",
+          "sku": "PS-JG-CHR-L"
+        },
+        {
+          "size": "XL",
+          "sku": "PS-JG-CHR-XL"
+        }
+      ]
+    },
+    {
+      "handle": "heritage-crest-polo",
+      "title": "Heritage Crest Polo",
+      "description": "Premium forest green polo shirt with elegant embroidered crest logo. Ribbed collar with gold trim accent for a refined look.",
+      "descriptionHtml": "<p>Premium forest green polo shirt with elegant embroidered crest logo. Ribbed collar with gold trim accent for a refined look.</p>",
+      "productType": "Polo Shirt",
+      "category": {
+        "id": "gid://shopify/TaxonomyCategory/aa-1-13-6",
+        "fullName": "Apparel & Accessories > Clothing > Clothing Tops > Polos"
+      },
+      "collections": [
+        "streetwear",
+        "new-arrivals"
+      ],
+      "image": {
+        "path": "/products/polo-shirt.png",
+        "alt": "Heritage Crest Polo",
+        "mimeType": "image/jpeg",
+        "sha256": "0e1efe5fe641de27990d8e982e1942d10bcd7b9d964ef9bf75e09aac34403514"
+      },
+      "pricePKR": 2499,
+      "priceUSD": "29.99",
+      "color": "Forest Green",
+      "variants": [
+        {
+          "size": "S",
+          "sku": "PS-PL-GRN-S"
+        },
+        {
+          "size": "M",
+          "sku": "PS-PL-GRN-M"
+        },
+        {
+          "size": "L",
+          "sku": "PS-PL-GRN-L"
+        },
+        {
+          "size": "XL",
+          "sku": "PS-PL-GRN-XL"
+        }
+      ]
+    }
+  ]
+}

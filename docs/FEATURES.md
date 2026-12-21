@@ -1,47 +1,20 @@
-# PakStyle Features
+# PakStyle feature guide
 
-## Theme Features
-- Custom Shopify theme built with Online Store 2.0.
-- Responsive homepage, collection pages, product pages, cart drawer, and footer.
-- Dynamic sections and theme settings.
-- Mobile-first design and optimized layout.
-- SEO-friendly Liquid templates and metadata.
+## Public storefront
 
-## Headless Store Features
-- Next.js 16 App Router storefront.
-- Shopify Storefront API integration for products, collections, and search.
-- Homepage hero section and featured products.
-- Product listing with sort/filter capabilities.
-- Product detail views with image gallery and variant selection.
-- Collection pages with product grids.
-- Cart page with quantity controls and checkout link.
-- Search experience with query-driven results.
-- Tailwind CSS styling and brand identity.
+- [Homepage](https://pakstyle-shopify.vercel.app/) with campaign navigation, categories and product shelves.
+- [Collection](https://pakstyle-shopify.vercel.app/products) with shared search results, price, size and category filters, sorting and Quick View.
+- Product pages with USD prices, full-size gallery, zoom, keyboard navigation, size selection, recently viewed items and complementary looks.
+- A persistent wishlist and local demo bag. Shopify cart state is separate. Headless checkout is disabled.
+- About, contact, sizing, FAQs, shipping and returns pages. The newsletter form opens an email request.
+- Responsive image delivery, local fonts, canonical and social metadata, a sitemap, robots rules and JSON-LD. Preview products carry no offer, inventory or review claims in structured data.
 
-## App Features
-- Express.js custom Shopify app.
-- Dashboard KPI route connected to Shopify Admin GraphQL.
-- Bulk product tag editor route.
-- Low stock alert route.
-- Discount code generator route.
-- App UI views for dashboard, products, and discounts.
+## Native Shopify theme
 
-## API Integrations
-- Shopify Storefront API for headless storefront data.
-- Shopify Admin API for app dashboard and inventory tasks.
-- GraphQL queries and mutations for cart, products, and collections.
+Online Store 2.0 sections, snippets and JSON templates live in `theme/`. The Phase 6 search, cart, gallery, filtering and navigation improvements are on a [separate branch](https://github.com/Abeerawan555/pakstyle-shopify/tree/feature/pakstyle-liquid-phase-6). Preview validation and deployment approval are pending.
 
-## Performance Optimizations
-- Server-side rendering on Next.js pages.
-- Minimal client-side hydration for interactive components.
-- Tailwind CSS for optimized styling.
+## Private admin
 
-## SEO and Accessibility
-- Clean semantic markup across pages.
-- Dedicated metadata support in Next.js layout.
-- Accessible navigation and responsive design.
+The [local dashboard](../shopify-app/README.md) supports product search, inventory summaries, low-stock alerts, CSV exports, bulk tag editing and discount management. Data and actions depend on Shopify access, local role and write configuration.
 
-## Mobile Optimizations
-- Mobile-friendly header and layout.
-- Adaptive product grid and image presentation.
-- Touch-friendly buttons and input controls.
+See [the setup guide](SETUP.md) for configuration and [the Phase 2B record](PHASE-2B.md) for the historical import and remaining Shopify verification.

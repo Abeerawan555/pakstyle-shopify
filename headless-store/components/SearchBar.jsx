@@ -52,7 +52,7 @@ export default function SearchBar({ query = '', close }) {
         {suggestions.map((item, index) => <Link key={item.handle} href={'/products/' + item.handle}
           role="option" tabIndex={-1} aria-selected={active === index} id={id + '-' + index}
           onMouseDown={e => e.preventDefault()} onClick={() => { hide(); close?.(); }}>
-          <Image src={item.image} width={52} height={52} alt="" unoptimized/>
+          <Image src={item.image} width={52} height={52} alt=""/>
           <span>{item.title}</span><strong>{money(item.price)}</strong>
         </Link>)}
       </div>

@@ -1,5 +1,7 @@
+import { pageMetadata } from '../../lib/seo.mjs';
 import GuidePage from '../../components/GuidePage';
-export const metadata = { title: 'Shipping & returns' };
+export const metadata = pageMetadata('/shipping-returns', 'Shipping & returns',
+  'Read what the PakStyle demo does and why it does not accept orders, ship products or process returns.');
 
 export default function Shipping() {
   return <GuidePage title="Shipping & returns" photo="outerwear">

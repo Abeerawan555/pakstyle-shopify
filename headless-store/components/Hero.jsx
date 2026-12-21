@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useRef } from 'react';
 import { ArrowLeft, ArrowRight, Plus } from 'lucide-react';
+import { useShopping } from '../context/Shopping';
 import { art } from '../lib/catalog.mjs';
 
 const slides = [
@@ -14,10 +15,12 @@ const slides = [
     group: 'streetwear', handle: 'calligraphy-art-graphic-tee', alt: 'Black calligraphy tee against hand-painted truck art' },
 ];
 
-export default function Hero({ titles }) {
+export default function Hero() {
+  const { items } = useShopping();
   const [active, setActive] = useState(0);
   const swipe = useRef(null);
   const slide = slides[active];
+  const productTitle = items.find(item => item.handle === slide.handle)?.title || slide.label;
   const change = step => setActive(i => (i + step + slides.length) % slides.length);
   return <section className={'hero slide-' + active} aria-label="Campaigns" aria-roledescription="carousel"
     onTouchStart={e => { swipe.current = e.touches[0]; }}
@@ -28,15 +31,15 @@ export default function Hero({ titles }) {
       if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - p.clientY)) change(dx < 0 ? 1 : -1);
     }}>
     <Image key={slide.photo} className="hero-image" src={art(slide.photo)} alt={slide.alt} fill unoptimized
-      loading="eager" fetchPriority="high" />
+      preload={active === 0} fetchPriority={active ? 'high' : undefined} />
     <div className="wrap hero-body">
       <div className="hero-copy" key={active} aria-live="polite">
         <p className="eyebrow">{slide.label}</p>
         <h1>{slide.title[0]}<br/>{slide.title[1]}<span>.</span></h1>
         <Link className="button orange" href={'/collections/' + slide.group}>{slide.cta} <ArrowRight size={20}/></Link>
       </div>
-      <Link className="hotspot" href={'/products/' + slide.handle} aria-label={'View ' + titles[slide.handle]}>
-        <Plus size={18} /><span>{titles[slide.handle]}</span>
+      <Link className="hotspot" href={'/products/' + slide.handle} aria-label={'View ' + productTitle}>
+        <Plus size={18} /><span>{productTitle}</span>
       </Link>
       <div className="hero-controls">
         <div className="steps">

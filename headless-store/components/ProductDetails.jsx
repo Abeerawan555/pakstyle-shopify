@@ -10,8 +10,12 @@ import AddToCartButton from './AddToCartButton';
 import Dialog from './Dialog';
 import SizeGuide from './SizeGuide';
 
-function Photo({ view, title }) {
-  return <Image className={view.kind} src={view.src} fill unoptimized alt={title + ' — ' + view.label} />;
+function Photo({ view, title, thumbnail = false, main = false }) {
+  return <Image className={view.kind} src={view.src} fill
+    unoptimized={!thumbnail && (!main || view.kind === 'detail')}
+    sizes={thumbnail ? '76px' : '(max-width: 900px) 92vw, 47vw'}
+    loading={main ? 'eager' : 'lazy'} fetchPriority={main ? 'high' : undefined}
+    alt={title + ' — ' + view.label} />;
 }
 
 function Gallery({ item }) {
@@ -46,14 +50,14 @@ function Gallery({ item }) {
         onPointerDown={() => { moved.current = false; }}
         onTouchStart={e => { start.current = e.touches[0]; }} onTouchEnd={swipe}
         aria-label="Zoom image">
-        <Photo view={views[index]} title={item.title} /><span><ZoomIn size={20}/></span>
+        <Photo view={views[index]} title={item.title} main /><span><ZoomIn size={20}/></span>
       </button>
       {controls}
       <span className="sr-only" aria-live="polite">{views[index].label}, image {index + 1} of {views.length}</span>
     </div>
     <div className="thumbs">{views.map((v, i) =>
       <button key={v.kind} onClick={() => setIndex(i)} aria-pressed={index === i} aria-label={v.label}>
-        <Photo view={v} title={item.title} />
+        <Photo view={v} title={item.title} thumbnail />
       </button>)}</div>
     {zoom && <Dialog label="Zoomed product" type="lightbox" close={() => setZoom(false)}>
       <div className="zoom-scroll" key={index} ref={el => {
@@ -81,7 +85,7 @@ export default function ProductDetails({ item, quick = false }) {
   useEffect(() => { if (ready) remember(item.handle); }, [ready, remember, item.handle]);
   useEffect(() => {
     if (quick || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver(([entry]) => setSticky(!entry.isIntersecting), { rootMargin: '-64px 0px 0px' });
+    const observer = new IntersectionObserver(([entry]) => setSticky(!entry.isIntersecting && entry.boundingClientRect.bottom < 64), { rootMargin: '-64px 0px 0px' });
     observer.observe(purchase.current);
     return () => observer.disconnect();
   }, [quick]);

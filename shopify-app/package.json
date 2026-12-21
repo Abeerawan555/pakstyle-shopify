@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node index.js",
     "dev": "node --watch index.js",
+    "catalog": "node catalog/cli.js",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
@@ -16,5 +17,8 @@
   },
   "engines": {
     "node": ">=22.12"
+  },
+  "devDependencies": {
+    "graphql": "16.15.0"
   }
 }

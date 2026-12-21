@@ -80,7 +80,7 @@ export default function Catalog({ items, group = '', mode = 'catalog', query = '
           {categories.map(([id, name]) => <button key={id} aria-pressed={filters.groups.includes(id)}
             onClick={() => set({ ...filters, groups: toggle(filters.groups, id) })}>{name}</button>)}
         </div>}
-        <span aria-live="polite">{results.length} {results.length === 1 ? 'piece' : 'pieces'}</span>
+        {!(searching && query) && <span aria-live="polite">{results.length} {results.length === 1 ? 'piece' : 'pieces'}</span>}
         <label className="select"><select value={sort} onChange={e => setSort(e.target.value)} aria-label="Sort products">
           <option value="featured">Featured</option><option value="low">Price, low to high</option>
           <option value="high">Price, high to low</option><option value="name">Name, A to Z</option>
@@ -94,7 +94,7 @@ export default function Catalog({ items, group = '', mode = 'catalog', query = '
     </>}
     {open && <FilterDrawer initial={filters} list={list} apply={set} close={() => setOpen(false)}/>}
     {wishlist && !saved ? <div className="skeleton line-skeleton" role="status" aria-label="Loading wishlist"/> :
-      results.length ? <ProductGrid products={results}/> :
+      results.length ? <ProductGrid heading="h2" products={results}/> :
       <div className="empty">{noSaved ? <Heart/> : <Search/>}
         <h2>{noSaved ? 'Save your favourites' : 'No matching pieces'}</h2>
         <p>{noSaved ? 'Tap the heart on a piece to keep it here on this device.' :

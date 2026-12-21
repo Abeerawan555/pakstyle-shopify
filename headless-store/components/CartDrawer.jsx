@@ -8,7 +8,11 @@ import { CartContext } from '../context/CartContext';
 import { money } from '../lib/catalog.mjs';
 import { MAX_DEMO_QTY } from '../lib/shopping.mjs';
 import Dialog from './Dialog';
-import ProductDetails from './ProductDetails';
+import dynamic from 'next/dynamic';
+
+const ProductDetails = dynamic(() => import('./ProductDetails'), {
+  loading: () => <div className="skeleton line-skeleton" role="status" aria-label="Loading product"/>,
+});
 
 export function DemoBag({ drawer = false }) {
   const { ready, demo, update, setPanel } = useShopping();
@@ -30,7 +34,7 @@ export function DemoBag({ drawer = false }) {
         <ul className="demo-lines">{demo.rows.map(({ item, handle, size, quantity, cents }) => {
           const name = item.title + ', size ' + size;
           return <li key={handle + size} className="demo-line">
-            <Image src={item.image} width={100} height={100} alt="" unoptimized/>
+            <Image src={item.image} width={100} height={100} alt=""/>
             <div>
               <Link href={'/products/' + handle} onClick={close}>{item.title}</Link>
               <p>{item.color} · Size {size}</p>

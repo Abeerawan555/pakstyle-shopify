@@ -1,9 +1,11 @@
+import { pageMetadata } from '../../lib/seo.mjs';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import SizeGuide from '../../components/SizeGuide';
 import FAQs from '../../components/FAQs';
 
-export const metadata = { title: 'Contact' };
+export const metadata = pageMetadata('/contact', 'Contact',
+  'Contact the PakStyle studio about clothing, sizing, fabrics and the demo collection.');
 
 export default function Contact() {
   return <div className="wrap page contact">

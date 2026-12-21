@@ -8,4 +8,14 @@ export default defineConfig([
     languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
     extends: [next.configs['core-web-vitals']],
   },
+  {
+    files: ['**/*.jsx'],
+    languageOptions: {
+      globals: Object.fromEntries([
+        'document', 'window', 'navigator', 'localStorage', 'fetch', 'FormData', 'IntersectionObserver',
+        'setTimeout', 'clearTimeout', 'matchMedia', 'URL',
+      ].map(name => [name, 'readonly'])),
+    },
+    rules: { 'no-undef': 'error' },
+  },
 ]);
