@@ -1,0 +1,8 @@
+<section class="container ps-section ps-bag" data-cart-page>
+  <h1>{{ 'cart.title' | t }}</h1>
+  {% render 'cart-content', drawer: false %}
+</section>
+
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

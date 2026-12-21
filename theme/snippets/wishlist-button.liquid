@@ -1,0 +1,8 @@
+<button type="button" class="ps-heart js-only" data-save="{{ product.id }}"
+  data-title="{{ product.title | escape }}" data-url="{{ product.url | escape }}"
+  {% if product.featured_image %}data-image="{{ product.featured_image | image_url: width: 200 }}"{% endif %}
+  aria-label="Save {{ product.title | escape }} to wishlist" aria-pressed="false">
+  <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true">
+    <path d="M12 21 3.4 12.4C-2.5 6.4 6-2 12 5c6-7 14.5 1.4 8.6 7.4Z"/>
+  </svg>
+</button>

@@ -3,7 +3,7 @@
   assign ig_url = section.settings.instagram_url | default: 'https://instagram.com/pakstyle'
 -%}
 
-<section id="shopify-section-{{ section.id }}" class="ps-instagram">
+<section class="ps-instagram">
   <div class="container">
     {%- if section.settings.title != blank -%}
       <h2 class="ps-instagram__title">
@@ -21,7 +21,6 @@
         {%- liquid
           assign image_key = 'image_' | append: i
           assign image = section.settings[image_key]
-          assign placeholder_id = 100 | plus: i | times: 10
         -%}
         <a
           href="{{ ig_url }}"
@@ -42,14 +41,7 @@
                 alt: 'Instagram post'
             }}
           {%- else -%}
-            <img
-              class="ps-instagram__img"
-              src="https://picsum.photos/seed/pakstyle{{ i }}/400/400"
-              alt="Instagram placeholder {{ i }}"
-              width="400"
-              height="400"
-              loading="lazy"
-            >
+            {{ 'image' | placeholder_svg_tag: 'ps-instagram__img' }}
           {%- endif -%}
           <div class="ps-instagram__overlay">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">

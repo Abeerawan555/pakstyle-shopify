@@ -1,0 +1,11 @@
+<form action="{{ routes.search_url }}" method="get" role="search" class="ps-search" {% if predictive %}data-predictive{% endif %}>
+  <div class="ps-row">
+    <input type="search" name="q" required value="{{ search.terms | escape }}"
+      aria-label="{{ 'general.search' | t }}" placeholder="{{ 'header.search_placeholder' | t }}"
+      {% if predictive %}autofocus autocomplete="off" aria-controls="ps-suggestions"{% endif %}>
+    <button class="btn btn-primary">{{ 'general.search' | t }}</button>
+  </div>
+  {% if predictive %}
+    <div id="ps-suggestions" aria-live="polite" aria-atomic="true"></div>
+  {% endif %}
+</form>

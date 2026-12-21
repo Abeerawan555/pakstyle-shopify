@@ -1,44 +1,17 @@
-{%- liquid
-  assign logo_text = section.settings.logo_text | default: 'PakStyle'
-  assign announcement_text = section.settings.announcement_text | default: 'Free Shipping on orders above PKR 2,500'
-  assign sticky_enabled = section.settings.sticky_header_enabled
-  assign menu = linklists[section.settings.menu]
--%}
-
-{%- if section.settings.announcement_enabled -%}
-  <div
-    class="ps-announcement"
-    data-ps-announcement
-    data-message="{{ announcement_text | escape }}"
-    role="region"
-    aria-label="{{ 'general.announcement' | t }}"
-  >
-    <div class="ps-announcement__inner container">
-      <p class="ps-announcement__text">{{ announcement_text }}</p>
-      <button
-        type="button"
-        class="ps-announcement__close"
-        data-ps-announcement-close
-        aria-label="{{ 'general.close' | t }}"
-      >
-        <span aria-hidden="true">&times;</span>
-      </button>
-    </div>
-  </div>
-{%- endif -%}
-
-<header
-  class="ps-header{% if sticky_enabled %} ps-header--sticky{% endif %}"
-  data-ps-header
-  data-sticky-enabled="{{ sticky_enabled }}"
-  role="banner"
->
+{% assign logo_text = section.settings.logo_text | default: 'PakStyle' %}
+{% if section.settings.announcement_enabled and section.settings.announcement_text != blank %}
+  <aside class="ps-announcement" data-ps-announcement aria-label="{{ 'general.announcement' | t }}">
+    <a href="{{ routes.all_products_collection_url }}">{{ section.settings.announcement_text | escape }}</a>
+    <button class="js-only" data-dismiss aria-label="{{ 'general.close' | t }}">&times;</button>
+  </aside>
+{% endif %}
+<header class="ps-header{% if section.settings.sticky_header_enabled %} ps-header--sticky{% endif %}">
   <div class="container ps-header__bar">
     <div class="ps-header__left">
       <button
         type="button"
-        class="ps-header__icon-btn ps-header__menu-btn"
-        data-ps-menu-open
+        class="ps-header__icon-btn ps-header__menu-btn js-only"
+        data-open="ps-mobile-menu"
         aria-expanded="false"
         aria-controls="ps-mobile-menu"
         aria-label="{{ 'accessibility.open_menu' | t }}"
@@ -48,7 +21,7 @@
         </svg>
       </button>
 
-      <a href="{{ routes.root_url }}" class="ps-header__logo" aria-label="{{ logo_text }}">
+      <a href="{{ routes.root_url }}" class="ps-header__logo" aria-label="{{ logo_text | escape }}">
         {%- if section.settings.logo_image != blank -%}
           {{
             section.settings.logo_image
@@ -58,48 +31,32 @@
               widths: '100, 150, 200',
               alt: logo_text
           }}
+        {%- elsif logo_text == 'PakStyle' -%}
+          <img src="{{ 'pakstyle.svg' | asset_url }}" alt="PakStyle" width="170" height="40">
         {%- else -%}
-          <span class="ps-header__logo-text">{{ logo_text }}</span>
+          <span class="ps-header__logo-text">{{ logo_text | escape }}</span>
         {%- endif -%}
       </a>
     </div>
-
     <nav class="ps-header__nav" aria-label="{{ 'accessibility.main_navigation' | t }}">
-      {%- if menu.links.size > 0 -%}
-        {%- for link in menu.links -%}
-          <a
-            href="{{ link.url }}"
-            class="ps-header__nav-link{% if link.active %} is-active{% endif %}"
-          >
-            {{ link.title }}
-          </a>
-        {%- endfor -%}
-      {%- else -%}
-        <a href="{{ routes.root_url }}" class="ps-header__nav-link">Home</a>
-        <a href="{{ routes.collections_url }}/new-arrivals" class="ps-header__nav-link">New Arrivals</a>
-        <a href="{{ routes.collections_url }}/men" class="ps-header__nav-link">Men</a>
-        <a href="{{ routes.collections_url }}/sale" class="ps-header__nav-link">Sale</a>
-        <a href="{{ routes.root_url }}pages/about" class="ps-header__nav-link">About</a>
-      {%- endif -%}
+      {% render 'navigation', menu: section.settings.menu %}
     </nav>
-
     <div class="ps-header__actions">
-      <button
-        type="button"
-        class="ps-header__icon-btn ps-header__desktop-only"
-        data-ps-search-open
+      <a href="{{ routes.search_url }}"
+        class="ps-header__icon-btn"
+        data-open="ps-search" aria-haspopup="dialog"
         aria-label="{{ 'general.search' | t }}"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
           <path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </svg>
-      </button>
+      </a>
 
       <button
         type="button"
-        class="ps-header__icon-btn ps-header__icon-btn--badge ps-header__desktop-only"
-        data-ps-wishlist
+        class="ps-header__icon-btn ps-header__icon-btn--badge js-only"
+        data-open="ps-wishlist" aria-haspopup="dialog"
         aria-label="{{ 'header.wishlist' | t }}"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -108,8 +65,8 @@
         <span class="ps-header__badge wishlist-count" data-ps-wishlist-count hidden>0</span>
       </button>
 
-      <a
-        href="{{ routes.account_url }}"
+      {% if shop.customer_accounts_enabled %}
+      <a href="{{ routes.account_url }}"
         class="ps-header__icon-btn ps-header__desktop-only"
         aria-label="{{ 'customer.account' | t }}"
       >
@@ -118,11 +75,10 @@
           <path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </a>
-
-      <button
-        type="button"
+      {% endif %}
+      <a href="{{ routes.cart_url }}"
         class="ps-header__icon-btn ps-header__icon-btn--badge"
-        data-cart-open
+        data-open="ps-cart" aria-haspopup="dialog"
         aria-label="{{ 'cart.title' | t }}"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -131,792 +87,34 @@
           <circle cx="18" cy="20" r="1.5" fill="currentColor"/>
         </svg>
         <span class="ps-header__badge cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
-      </button>
+      </a>
     </div>
   </div>
 </header>
 
-{%- comment -%} Mobile full-screen menu {%- endcomment -%}
-<div class="ps-mobile-menu" id="ps-mobile-menu" data-ps-mobile-menu aria-hidden="true">
-  <div class="ps-mobile-menu__backdrop" data-ps-menu-close></div>
-  <div class="ps-mobile-menu__panel" role="dialog" aria-modal="true" aria-label="{{ 'accessibility.main_navigation' | t }}">
-    <div class="ps-mobile-menu__header">
-      <span class="ps-mobile-menu__title">{{ 'general.menu' | t }}</span>
-      <button
-        type="button"
-        class="ps-header__icon-btn"
-        data-ps-menu-close
-        aria-label="{{ 'accessibility.close_menu' | t }}"
-      >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </button>
-    </div>
-
-    <nav class="ps-mobile-menu__nav">
-      {%- if menu.links.size > 0 -%}
-        {%- for link in menu.links -%}
-          <a href="{{ link.url }}" class="ps-mobile-menu__link">{{ link.title }}</a>
-        {%- endfor -%}
-      {%- else -%}
-        <a href="{{ routes.root_url }}" class="ps-mobile-menu__link">Home</a>
-        <a href="{{ routes.collections_url }}/new-arrivals" class="ps-mobile-menu__link">New Arrivals</a>
-        <a href="{{ routes.collections_url }}/men" class="ps-mobile-menu__link">Men</a>
-        <a href="{{ routes.collections_url }}/sale" class="ps-mobile-menu__link">Sale</a>
-        <a href="{{ routes.root_url }}pages/about" class="ps-mobile-menu__link">About</a>
-        <a href="{{ routes.root_url }}pages/contact" class="ps-mobile-menu__link">Contact</a>
-      {%- endif -%}
-    </nav>
-
-    <div class="ps-mobile-menu__extras">
-      <button type="button" class="ps-mobile-menu__extra-btn" data-ps-search-open>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
-          <path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        {{ 'general.search' | t }}
-      </button>
-      <a href="{{ routes.account_url }}" class="ps-mobile-menu__extra-btn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
-          <path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        {{ 'customer.account' | t }}
-      </a>
-      <button type="button" class="ps-mobile-menu__extra-btn" data-ps-wishlist>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 20.5l-1.05-1.05C5.4 14.4 2 11.36 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.86-3.4 6.9-8.95 11.95L12 20.5z" stroke="currentColor" stroke-width="2"/>
-        </svg>
-        {{ 'header.wishlist' | t }} (<span data-ps-wishlist-count-mobile>0</span>)
-      </button>
-    </div>
-  </div>
-</div>
-
-{%- comment -%} Search overlay {%- endcomment -%}
-<div class="ps-search" data-ps-search aria-hidden="true">
-  <div class="ps-search__backdrop" data-ps-search-close></div>
-  <div class="ps-search__panel" role="dialog" aria-modal="true" aria-label="{{ 'general.search' | t }}">
-    <div class="container ps-search__inner">
-      <form class="ps-search__form" role="search" action="{{ routes.search_url }}" method="get">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
-          <path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <input
-          type="search"
-          id="search-input"
-          name="q"
-          class="ps-search__input"
-          data-ps-search-input
-          placeholder="{{ 'header.search_placeholder' | t }}"
-          autocomplete="off"
-          aria-label="{{ 'general.search' | t }}"
-          aria-controls="search-suggestions"
-          aria-expanded="false"
-        >
-        <div id="search-loading" class="search-loading" hidden aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="31.4"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.8s" repeatCount="indefinite"/></circle></svg>
-        </div>
-        <button type="button" class="ps-search__close" data-ps-search-close aria-label="{{ 'general.close' | t }}">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </form>
-      <div id="search-suggestions" class="ps-search__results" data-ps-search-results hidden role="listbox"></div>
-    </div>
-  </div>
-</div>
-
-<style>
-  /* Announcement bar */
-  .ps-announcement {
-    background-color: var(--color-accent, #F97316);
-    color: #fff;
-    transition: var(--transition, all 0.3s ease);
-  }
-
-  .ps-announcement.is-hidden {
-    display: none;
-  }
-
-  .ps-announcement.is-dismissing {
-    animation: psSlideUp 0.3s ease forwards;
-  }
-
-  .ps-announcement__inner {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40px;
-    padding: 8px 40px 8px 16px;
-    position: relative;
-  }
-
-  .ps-announcement__text {
-    margin: 0;
-    font-family: var(--font-heading, 'Poppins', sans-serif);
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-align: center;
-  }
-
-  .ps-announcement__close {
-    position: absolute;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    border-radius: 4px;
-    font-size: 1.25rem;
-    transition: background 0.2s ease;
-  }
-
-  .ps-announcement__close:hover {
-    background: rgba(255, 255, 255, 0.2);
-  }
-
-  /* Header */
-  .ps-header {
-    background: var(--color-background, #fff);
-    border-bottom: 1px solid var(--color-border, #E5E7EB);
-    transition: padding 0.3s ease, box-shadow 0.3s ease, min-height 0.3s ease;
-  }
-
-  .ps-header--sticky {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-  }
-
-  .ps-header.is-compact {
-    box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.1));
-  }
-
-  .ps-header__bar {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 16px;
-    min-height: 80px;
-    padding-top: 12px;
-    padding-bottom: 12px;
-    transition: min-height 0.3s ease, padding 0.3s ease;
-  }
-
-  .ps-header.is-compact .ps-header__bar {
-    min-height: 60px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-  }
-
-  .ps-header__left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .ps-header__logo {
-    display: inline-flex;
-    align-items: center;
-    color: var(--color-primary, #0F172A);
-  }
-
-  .ps-header__logo-text {
-    font-family: var(--font-heading, 'Poppins', sans-serif);
-    font-size: 1.75rem;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    transition: font-size 0.3s ease;
-  }
-
-  .ps-header.is-compact .ps-header__logo-text {
-    font-size: 1.5rem;
-  }
-
-  .ps-header__logo-img {
-    max-height: 44px;
-    width: auto;
-    transition: max-height 0.3s ease;
-  }
-
-  .ps-header.is-compact .ps-header__logo-img {
-    max-height: 36px;
-  }
-
-  .ps-header__nav {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    gap: 28px;
-  }
-
-  .ps-header__nav-link {
-    font-family: var(--font-heading, 'Poppins', sans-serif);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--color-primary, #0F172A);
-    position: relative;
-    padding: 4px 0;
-    transition: color 0.2s ease;
-  }
-
-  .ps-header__nav-link::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0;
-    height: 2px;
-    background: var(--color-accent, #F97316);
-    transition: width 0.3s ease;
-  }
-
-  .ps-header__nav-link:hover,
-  .ps-header__nav-link.is-active {
-    color: var(--color-accent, #F97316);
-  }
-
-  .ps-header__nav-link:hover::after,
-  .ps-header__nav-link.is-active::after {
-    width: 100%;
-  }
-
-  .ps-header__actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 4px;
-  }
-
-  .ps-header__icon-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 8px;
-    color: var(--color-primary, #0F172A);
-    transition: background 0.2s ease, color 0.2s ease;
-    position: relative;
-  }
-
-  .ps-header__icon-btn:hover {
-    background: rgba(15, 23, 42, 0.06);
-  }
-
-  .ps-header__icon-btn:focus-visible {
-    outline: 2px solid var(--color-accent, #F97316);
-    outline-offset: 2px;
-  }
-
-  .ps-header__badge {
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 5px;
-    background: var(--color-accent, #F97316);
-    color: #fff;
-    font-size: 0.625rem;
-    font-weight: 700;
-    line-height: 18px;
-    text-align: center;
-    border-radius: 999px;
-  }
-
-  .ps-header__badge:empty,
-  .ps-header__badge[hidden] {
-    display: none;
-  }
-
-  .ps-header__menu-btn {
-    display: flex;
-  }
-
-  .ps-header__desktop-only {
-    display: none;
-  }
-
-  /* Mobile menu */
-  .ps-mobile-menu {
-    visibility: hidden;
-    pointer-events: none;
-    position: fixed;
-    inset: 0;
-    z-index: 1100;
-    transition: visibility 0.3s;
-  }
-
-  .ps-mobile-menu.is-open {
-    visibility: visible;
-    pointer-events: auto;
-    transition: none;
-  }
-
-  .ps-mobile-menu__backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.55);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .ps-mobile-menu.is-open .ps-mobile-menu__backdrop {
-    opacity: 1;
-  }
-
-  .ps-mobile-menu__panel {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: min(100%, 360px);
-    height: 100%;
-    background: var(--color-background, #fff);
-    display: flex;
-    flex-direction: column;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-    box-shadow: var(--shadow-lg, 0 10px 25px rgba(0,0,0,0.15));
-  }
-
-  .ps-mobile-menu.is-open .ps-mobile-menu__panel {
-    transform: translateX(0);
-  }
-
-  .ps-mobile-menu__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--color-border, #E5E7EB);
-  }
-
-  .ps-mobile-menu__title {
-    font-family: var(--font-heading, 'Poppins', sans-serif);
-    font-weight: 700;
-    font-size: 1.125rem;
-    color: var(--color-primary, #0F172A);
-  }
-
-  .ps-mobile-menu__nav {
-    flex: 1;
-    overflow-y: auto;
-    padding: 12px 16px;
-  }
-
-  .ps-mobile-menu__link {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 12px 16px;
-    font-family: var(--font-heading, 'Poppins', sans-serif);
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--color-primary, #0F172A);
-    border-radius: 8px;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  .ps-mobile-menu__link:hover {
-    background: rgba(15, 23, 42, 0.06);
-    color: var(--color-accent, #F97316);
-  }
-
-  .ps-mobile-menu__extras {
-    padding: 16px;
-    border-top: 1px solid var(--color-border, #E5E7EB);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .ps-mobile-menu__extra-btn {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
-    padding: 10px 16px;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--color-text, #1A1A1A);
-    border-radius: 8px;
-    transition: background 0.2s ease;
-  }
-
-  .ps-mobile-menu__extra-btn:hover {
-    background: rgba(15, 23, 42, 0.06);
-  }
-
-  /* Search overlay */
-  .ps-search {
-    visibility: hidden;
-    pointer-events: none;
-    position: fixed;
-    inset: 0;
-    z-index: 1200;
-  }
-
-  .ps-search.is-open {
-    visibility: visible;
-    pointer-events: auto;
-  }
-
-  .ps-search__backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.5);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .ps-search.is-open .ps-search__backdrop {
-    opacity: 1;
-  }
-
-  .ps-search__panel {
-    position: relative;
-    background: var(--color-background, #fff);
-    box-shadow: var(--shadow-md, 0 4px 6px rgba(0,0,0,0.1));
-    transform: translateY(-100%);
-    transition: transform 0.3s ease;
-  }
-
-  .ps-search.is-open .ps-search__panel {
-    transform: translateY(0);
-  }
-
-  .ps-search__inner {
-    padding: 20px 16px 24px;
-  }
-
-  .ps-search__form {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 4px 4px 4px 16px;
-    border: 2px solid var(--color-border, #E5E7EB);
-    border-radius: 12px;
-    transition: border-color 0.2s ease;
-  }
-
-  .ps-search__form:focus-within {
-    border-color: var(--color-accent, #F97316);
-  }
-
-  .ps-search__input {
-    flex: 1;
-    border: none;
-    outline: none;
-    font-size: 1rem;
-    padding: 12px 0;
-    background: transparent;
-    color: var(--color-text, #1A1A1A);
-  }
-
-  .ps-search__close {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 8px;
-    color: var(--color-primary, #0F172A);
-    transition: background 0.2s ease;
-  }
-
-  .ps-search__close:hover {
-    background: rgba(15, 23, 42, 0.06);
-  }
-
-  .ps-search__results {
-    margin-top: 16px;
-    border-top: 1px solid var(--color-border, #E5E7EB);
-    padding-top: 8px;
-  }
-
-  .ps-search__result {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 8px;
-    border-radius: 8px;
-    transition: background 0.2s ease;
-  }
-
-  .ps-search__result:hover {
-    background: rgba(15, 23, 42, 0.04);
-  }
-
-  .ps-search__result-img {
-    width: 48px;
-    height: 48px;
-    object-fit: cover;
-    border-radius: 6px;
-    background: var(--color-border, #E5E7EB);
-    flex-shrink: 0;
-  }
-
-  .ps-search__result-info {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .ps-search__result-title {
-    font-weight: 600;
-    font-size: 0.9375rem;
-    color: var(--color-primary, #0F172A);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .ps-search__result-price {
-    font-size: 0.875rem;
-    color: var(--color-accent, #F97316);
-    font-weight: 600;
-    margin-top: 2px;
-  }
-
-  .ps-search__result.is-highlighted,
-  .suggestion-item.is-highlighted {
-    background: rgba(15, 23, 42, 0.08);
-    outline: 2px solid var(--color-accent, #F97316);
-    outline-offset: -2px;
-  }
-
-  .search-loading {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    color: var(--color-text-light, #6B7280);
-  }
-
-  .search-loading[hidden] {
-    display: none;
-  }
-
-  .no-results {
-    padding: 16px 8px;
-    text-align: center;
-    color: var(--color-text-light, #6B7280);
-    font-size: 0.9375rem;
-  }
-
-  .suggestion-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .suggestion-info {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .suggestion-title {
-    display: block;
-    font-weight: 600;
-    font-size: 0.9375rem;
-  }
-
-  .suggestion-price {
-    display: block;
-    font-size: 0.875rem;
-    color: var(--color-accent, #F97316);
-    font-weight: 600;
-    margin-top: 2px;
-  }
-
-  @keyframes psSlideUp {
-    from { opacity: 1; transform: translateY(0); max-height: 48px; }
-    to { opacity: 0; transform: translateY(-100%); max-height: 0; }
-  }
-
-  /* Desktop layout */
-  @media screen and (min-width: 1024px) {
-    .ps-header__menu-btn {
-      display: none;
-    }
-
-    .ps-header__nav {
-      display: flex;
-    }
-
-    .ps-header__desktop-only {
-      display: inline-flex;
-    }
-
-    .ps-header__left {
-      justify-content: flex-start;
-    }
-
-    .ps-header__bar {
-      grid-template-columns: auto 1fr auto;
-    }
-  }
-
-  /* Mobile: center logo */
-  @media screen and (max-width: 1023px) {
-    .ps-header__bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-    }
-
-    .ps-header__left {
-      display: flex;
-      align-items: center;
-    }
-
-    .ps-header__logo {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      margin: 0;
-      z-index: 2;
-    }
-
-    .ps-header__menu-btn {
-      z-index: 1;
-    }
-
-    .ps-header__actions {
-      z-index: 1;
-    }
-  }
-</style>
-
-<script>
-  (function () {
-    'use strict';
-
-    var SCROLL_THRESHOLD = 80;
-    var ANNOUNCEMENT_KEY = 'pakstyle_announcement_dismissed';
-
-    var header = document.querySelector('[data-ps-header]');
-    var stickyEnabled = header && header.dataset.stickyEnabled === 'true';
-
-    /** Debounce helper */
-    function debounce(fn, wait) {
-      var timeout;
-      return function () {
-        var ctx = this;
-        var args = arguments;
-        clearTimeout(timeout);
-        timeout = setTimeout(function () { fn.apply(ctx, args); }, wait);
-      };
-    }
-
-    /** Hash string for localStorage keys */
-    function hashString(str) {
-      var hash = 0;
-      for (var i = 0; i < str.length; i++) {
-        hash = ((hash << 5) - hash) + str.charCodeAt(i);
-        hash |= 0;
-      }
-      return Math.abs(hash).toString(36);
-    }
-
-    /** Announcement bar dismiss with localStorage */
-    function initAnnouncement() {
-      var bar = document.querySelector('[data-ps-announcement]');
-      if (!bar) return;
-
-      var closeBtn = bar.querySelector('[data-ps-announcement-close]');
-      var message = bar.dataset.message || '';
-      var key = ANNOUNCEMENT_KEY + '_' + hashString(message);
-
-      if (localStorage.getItem(key) === 'true') {
-        bar.classList.add('is-hidden');
-        return;
-      }
-
-      if (!closeBtn) return;
-
-      closeBtn.addEventListener('click', function () {
-        bar.classList.add('is-dismissing');
-        bar.addEventListener('animationend', function () {
-          bar.classList.remove('is-dismissing');
-          bar.classList.add('is-hidden');
-          localStorage.setItem(key, 'true');
-        }, { once: true });
-      });
-    }
-
-    /** Sticky header compact mode after 80px scroll */
-    function initStickyHeader() {
-      if (!header || !stickyEnabled) return;
-
-      var onScroll = function () {
-        header.classList.toggle('is-compact', window.scrollY > SCROLL_THRESHOLD);
-      };
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    }
-
-    /** Mobile menu open/close */
-    function initMobileMenu() {
-      var menu = document.querySelector('[data-ps-mobile-menu]');
-      if (!menu) return;
-
-      var openBtns = document.querySelectorAll('[data-ps-menu-open]');
-      var closeBtns = menu.querySelectorAll('[data-ps-menu-close]');
-
-      function setOpen(isOpen) {
-        menu.classList.toggle('is-open', isOpen);
-        menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
-        document.body.style.overflow = isOpen ? 'hidden' : '';
-        openBtns.forEach(function (btn) {
-          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
-      }
-
-      openBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () { setOpen(true); });
-      });
-
-      closeBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () { setOpen(false); });
-      });
-
-      menu.querySelectorAll('.ps-mobile-menu__link').forEach(function (link) {
-        link.addEventListener('click', function () { setOpen(false); });
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && menu.classList.contains('is-open')) {
-          setOpen(false);
-        }
-      });
-    }
-
-    function init() {
-      initAnnouncement();
-      initStickyHeader();
-      initMobileMenu();
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
-    }
-  })();
-</script>
+<dialog id="ps-mobile-menu" aria-label="{{ 'accessibility.main_navigation' | t }}">
+  {% render 'panel-heading', title: 'Menu' %}
+  <nav>
+    {% render 'navigation', menu: section.settings.menu %}
+    {% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">{{ 'customer.account' | t }}</a>{% endif %}
+  </nav>
+</dialog>
+
+<dialog id="ps-search" aria-label="{{ 'general.search' | t }}">
+  {% render 'panel-heading', title: 'Search' %}
+  {% render 'search-form', predictive: true %}
+</dialog>
+
+<dialog id="ps-wishlist" aria-label="{{ 'header.wishlist' | t }}">
+  {% render 'panel-heading', title: 'Wishlist' %}
+  <div data-wishlist-list></div>
+  <a class="btn btn-primary" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+</dialog>
+
+<dialog id="ps-quick" aria-label="{{ 'products.quick_add' | t }}">
+  {% render 'panel-heading', title: 'Quick add' %}
+  <div data-quick-body></div>
+</dialog>
 
 {% schema %}
 {
@@ -954,7 +152,7 @@
       "type": "text",
       "id": "announcement_text",
       "label": "Announcement bar text",
-      "default": "Free Shipping on orders above PKR 2,500"
+      "default": "Pakistani streetwear · Explore the collection"
     },
     {
       "type": "header",

@@ -1,0 +1,60 @@
+{% if cart.item_count == 0 %}
+  <div class="ps-empty">
+    <p>{{ 'cart.empty' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">{{ 'cart.start_shopping' | t }}</a>
+  </div>
+{% else %}
+  {% if drawer and threshold > 0 and shop.currency == cart.currency.iso_code and cart.total_price < threshold %}
+    <p>{{ threshold | minus: cart.total_price | money_with_currency }} to the free shipping threshold.</p>
+  {% endif %}
+  <form action="{{ routes.cart_url }}" method="post" class="ps-cart-form">
+    <ul>
+      {% for item in cart.items %}
+        <li class="ps-line" data-line="{{ item.key | escape }}">
+          {% if item.image %}
+            <a href="{{ item.url | escape }}" aria-label="{{ item.product.title | escape }}">
+              {{ item.image | image_url: width: 240 | image_tag: widths: '120, 180, 240', sizes: '100px', loading: 'lazy', alt: '' }}
+            </a>
+          {% endif %}
+          <div>
+            <a href="{{ item.url | escape }}"><strong>{{ item.product.title | escape }}</strong></a>
+            {% unless item.product.has_only_default_variant %}<div>{{ item.variant.title | escape }}</div>{% endunless %}
+            {% if item.selling_plan_allocation %}<div>{{ item.selling_plan_allocation.selling_plan.name | escape }}</div>{% endif %}
+            {% for property in item.properties %}
+              {% assign initial = property.first | slice: 0 %}
+              {% if property.last != blank and initial != '_' %}<small>{{ property.first | escape }} · {{ property.last | escape }}</small>{% endif %}
+            {% endfor %}
+            {% for discount in item.line_level_discount_allocations %}
+              <div>{{ discount.discount_application.title | escape }} (−{{ discount.amount | money }})</div>
+            {% endfor %}
+            {% if item.original_line_price != item.final_line_price %}<s>{{ item.original_line_price | money_with_currency }}</s>{% endif %}
+            <div>{{ item.final_line_price | money_with_currency }}</div>
+            <div class="ps-row">
+              <div class="ps-stepper">
+                <button type="button" class="js-only" data-change="-1" aria-label="Decrease {{ item.title | escape }} quantity">−</button>
+                <input name="updates[]" type="number" inputmode="numeric" required value="{{ item.quantity }}"
+                  min="{{ item.variant.quantity_rule.min | default: 1 }}" step="{{ item.variant.quantity_rule.increment | default: 1 }}"
+                  {% if item.variant.quantity_rule.max %}max="{{ item.variant.quantity_rule.max }}"{% endif %}
+                  aria-label="{{ 'products.quantity' | t }} · {{ item.title | escape }}">
+                <button type="button" class="js-only" data-change="1" aria-label="Increase {{ item.title | escape }} quantity">+</button>
+              </div>
+              <a class="link" href="{{ item.url_to_remove | escape }}" data-change="0" aria-label="Remove {{ item.title | escape }}">{{ 'cart.remove' | t }}</a>
+            </div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+    {% for discount in cart.cart_level_discount_applications %}
+      <p>{{ discount.title | escape }} −{{ discount.total_allocated_amount | money_with_currency }}</p>
+    {% endfor %}
+    <div class="ps-stack">
+      <strong class="ps-between">{{ 'cart.subtotal' | t }} <span>{{ cart.total_price | money_with_currency }}</span></strong>
+      {% if drawer %}
+        <a class="btn btn-secondary" href="{{ routes.cart_url }}">{{ 'cart.view_cart' | t }} ↗</a>
+      {% else %}
+        <button type="submit" class="btn btn-secondary" name="update">{{ 'cart.update' | t }}</button>
+      {% endif %}
+      <button class="btn btn-primary" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+    </div>
+  </form>
+{% endif %}

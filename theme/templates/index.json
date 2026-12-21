@@ -3,16 +3,16 @@
     "hero-banner": {
       "type": "hero-banner",
       "settings": {
-        "label": "NEW COLLECTION 2026",
-        "headline": "Dress Bold. Live Bold.",
-        "subheadline": "Premium men's clothing delivered across Pakistan",
-        "cta1_text": "Shop Now",
+        "label": "The Lahore Edit",
+        "headline": "Rooted in culture.",
+        "subheadline": "Pakistani menswear, from the streets of Lahore to the details in every stitch.",
+        "cta1_text": "Shop the collection",
         "cta1_link": "",
-        "cta2_text": "View Lookbook",
+        "cta2_text": "",
         "cta2_link": "",
-        "countdown_enabled": true,
+        "countdown_enabled": false,
         "countdown_end": "2026-12-31 23:59",
-        "overlay_opacity": 55
+        "overlay_opacity": 35
       }
     },
     "trust-badges": {
@@ -51,10 +51,16 @@
           }
         }
       },
-      "block_order": ["badge-1", "badge-2", "badge-3", "badge-4"],
+      "block_order": [
+        "badge-1",
+        "badge-2",
+        "badge-3",
+        "badge-4"
+      ],
       "settings": {
         "background_color": "#F9FAFB"
-      }
+      },
+      "disabled": true
     },
     "featured-collection": {
       "type": "featured-collection",
@@ -124,16 +130,17 @@
       "settings": {
         "title": "What Our Customers Say",
         "autoplay_speed": 4000
-      }
+      },
+      "disabled": true
     },
     "email-signup": {
       "type": "email-signup",
       "settings": {
-        "headline": "Get 10% Off Your First Order",
-        "subheadline": "Subscribe for exclusive deals and new arrivals",
+        "headline": "First to know.",
+        "subheadline": "New drops, behind the scenes and stories from Pakistan.",
         "background_color": "#F97316",
         "button_text": "Subscribe",
-        "success_message": "🎉 Welcome to PakStyle! Check your email."
+        "success_message": "Thanks for joining PakStyle."
       }
     },
     "instagram-feed": {
@@ -142,7 +149,8 @@
         "title": "Follow Us @PakStyle",
         "instagram_handle": "PakStyle",
         "instagram_url": ""
-      }
+      },
+      "disabled": true
     }
   },
   "order": [

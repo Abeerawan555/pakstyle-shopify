@@ -1,4 +1,5 @@
-<section id="shopify-section-{{ section.id }}" class="ps-email-signup" style="background-color: {{ section.settings.background_color }};">
+{%- assign signup_id = 'EmailSignup-' | append: section.id -%}
+<section class="ps-email-signup" style="background-color: {{ section.settings.background_color }};">
   <div class="container ps-email-signup__inner">
     {%- if section.settings.headline != blank -%}
       <h2 class="ps-email-signup__headline">{{ section.settings.headline }}</h2>
@@ -8,7 +9,7 @@
       <p class="ps-email-signup__subheadline">{{ section.settings.subheadline }}</p>
     {%- endif -%}
 
-    {% form 'customer', id: 'EmailSignup-{{ section.id }}', class: 'ps-email-signup__form' %}
+    {% form 'customer', id: signup_id, class: 'ps-email-signup__form' %}
       <input type="hidden" name="contact[tags]" value="newsletter, homepage-signup">
 
       <div class="ps-email-signup__field" data-ps-email-field>
@@ -21,7 +22,6 @@
           required
           autocomplete="email"
           aria-label="{{ 'footer.newsletter_placeholder' | t }}"
-          pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"
         >
         <button type="submit" class="ps-email-signup__btn" data-ps-email-submit>
           {{ section.settings.button_text }}
@@ -46,7 +46,7 @@
 <style>
   #shopify-section-{{ section.id }} .ps-email-signup {
     padding: var(--spacing-lg, 48px) 0;
-    color: #ffffff;
+    color: var(--color-primary);
   }
 
   #shopify-section-{{ section.id }} .ps-email-signup__inner {
@@ -57,16 +57,16 @@
   #shopify-section-{{ section.id }} .ps-email-signup__headline {
     margin: 0 0 12px;
     font-family: var(--font-heading, 'Poppins', sans-serif);
-    font-size: clamp(1.5rem, 4vw, 2.25rem);
-    font-weight: 800;
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    font-weight: 400;
     line-height: 1.2;
-    color: #ffffff;
+    color: var(--color-primary);
   }
 
   #shopify-section-{{ section.id }} .ps-email-signup__subheadline {
     margin: 0 0 28px;
     font-size: 1rem;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--color-primary);
     line-height: 1.6;
   }
 
@@ -98,8 +98,8 @@
   #shopify-section-{{ section.id }} .ps-email-signup__btn {
     padding: 14px 24px;
     background: var(--color-primary, #0F172A);
-    color: #ffffff;
-    font-family: var(--font-heading, 'Poppins', sans-serif);
+    color: #fff;
+    font-family: var(--font-body);
     font-size: 0.9375rem;
     font-weight: 700;
     white-space: nowrap;
@@ -117,11 +117,11 @@
   }
 
   #shopify-section-{{ section.id }} .ps-email-signup__message--success {
-    color: #ffffff;
+    color: var(--color-primary);
   }
 
   #shopify-section-{{ section.id }} .ps-email-signup__message--error {
-    color: #fef2f2;
+    color: var(--color-primary);
     background: rgba(239, 68, 68, 0.3);
     padding: 8px 16px;
     border-radius: 8px;
@@ -148,44 +148,7 @@
   }
 </style>
 
-<script>
-  (function () {
-    'use strict';
 
-    var section = document.getElementById('shopify-section-{{ section.id }}');
-    if (!section) return;
-
-    var form = section.querySelector('.ps-email-signup__form');
-    var input = section.querySelector('[data-ps-email-input]');
-    var successEl = section.querySelector('[data-ps-email-success]');
-    var errorEl = section.querySelector('[data-ps-email-error]');
-
-    if (!form || !input) return;
-
-    var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    form.addEventListener('submit', function (e) {
-      if (!emailRegex.test(input.value.trim())) {
-        e.preventDefault();
-        input.classList.add('is-invalid');
-        if (errorEl) {
-          errorEl.textContent = 'Please enter a valid email address.';
-          errorEl.hidden = false;
-        }
-        if (successEl) successEl.hidden = true;
-        input.focus();
-      } else {
-        input.classList.remove('is-invalid');
-        if (errorEl) errorEl.hidden = true;
-      }
-    });
-
-    input.addEventListener('input', function () {
-      input.classList.remove('is-invalid');
-      if (errorEl) errorEl.hidden = true;
-    });
-  })();
-</script>
 
 {% schema %}
 {

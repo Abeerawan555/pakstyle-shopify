@@ -1,0 +1,65 @@
+{% liquid
+  assign sort = results.sort_by | default: results.default_sort_by
+  assign reset_url = action
+  if results.performed
+    assign terms = results.terms | url_encode
+    assign reset_url = action | append: '?q=' | append: terms
+  endif
+%}
+<form class="ps-facets" action="{{ action }}" method="get">
+  {% if results.performed %}<input type="hidden" name="q" value="{{ results.terms | escape }}">{% endif %}
+  <span>{{ count }} {% if count == 1 %}result{% else %}results{% endif %}</span>
+  {% if show_filters %}
+    {% for filter in results.filters %}
+      <details>
+        <summary>{{ filter.label | escape }}{% if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif %}</summary>
+        <div class="ps-filter-box">
+          {% case filter.type %}
+            {% when 'price_range' %}
+              <strong>{{ cart.currency.iso_code }}</strong>
+              <label>From
+                <input type="number" min="0" step="any" inputmode="decimal" placeholder="0"
+                  name="{{ filter.min_value.param_name }}" {% if filter.min_value.value != nil %}value="{{ filter.min_value.value | divided_by: 100.0 }}"{% endif %}>
+              </label>
+              <label>To
+                <input type="number" min="0" step="any" inputmode="decimal" placeholder="{{ filter.range_max | divided_by: 100.0 }}"
+                  name="{{ filter.max_value.param_name }}" {% if filter.max_value.value != nil %}value="{{ filter.max_value.value | divided_by: 100.0 }}"{% endif %}>
+              </label>
+            {% when 'boolean', 'list' %}
+              {% for value in filter.values %}
+                <label class="ps-row">
+                  <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"
+                    {% if value.active %}checked{% elsif value.count == 0 %}disabled{% endif %}>
+                  {{ value.label | escape }} ({{ value.count }})
+                </label>
+              {% endfor %}
+          {% endcase %}
+          <button class="btn btn-primary">{{ 'collections.apply_filters' | t }}</button>
+        </div>
+      </details>
+    {% endfor %}
+  {% endif %}
+  {% if results.sort_options.size > 0 %}
+    <select name="sort_by" aria-label="{{ 'collections.sort_by' | t }}">
+      {% for option in results.sort_options %}
+        <option value="{{ option.value | escape }}" {% if sort == option.value %}selected{% endif %}>{{ option.name | escape }}</option>
+      {% endfor %}
+    </select>
+  {% endif %}
+  <button class="btn btn-primary">{{ 'collections.apply' | t }}</button>
+  <a class="link" href="{{ reset_url | escape }}">{{ 'collections.clear_all' | t }}</a>
+</form>
+<div class="ps-chips">
+  {% for filter in results.filters %}
+    {% for value in filter.active_values %}
+      <a href="{{ value.url_to_remove | escape }}">{{ filter.label | escape }} · {{ value.label | escape }} ×</a>
+    {% endfor %}
+    {% if filter.type == 'price_range' %}
+      {% if filter.min_value.value != nil or filter.max_value.value != nil %}
+        <a href="{{ filter.url_to_remove | escape }}">
+          {{ filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money_with_currency }} ×
+        </a>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+</div>

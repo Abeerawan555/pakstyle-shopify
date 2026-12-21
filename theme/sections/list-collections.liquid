@@ -1,0 +1,24 @@
+<section class="container ps-section">
+  <h1>{{ 'collections.title' | t }}</h1>
+  {% paginate collections by 24 %}
+    <div class="ps-grid">
+      {% for item in collections %}
+        <a href="{{ item.url }}" class="ps-card">
+          <div class="ps-card__photo">
+            {% if item.featured_image %}
+              {{ item.featured_image | image_url: width: 800 | image_tag: widths: '240, 480, 800', sizes: '(min-width: 1000px) 23vw, 46vw', loading: 'lazy', alt: '' }}
+            {% else %}
+              {{ 'collection-1' | placeholder_svg_tag }}
+            {% endif %}
+          </div>
+          <h2>{{ item.title | escape }}</h2>
+        </a>
+      {% endfor %}
+    </div>
+    {% render 'pagination', paginate: paginate %}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{ "name": "Collections", "settings": [] }
+{% endschema %}

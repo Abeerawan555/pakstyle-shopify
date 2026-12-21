@@ -2,9 +2,7 @@
   assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0
 -%}
 
-<section
-  id="shopify-section-{{ section.id }}"
-  class="ps-hero"
+<section class="ps-hero"
   data-ps-hero
   {% if section.settings.countdown_enabled and section.settings.countdown_end != blank %}
     data-countdown-end="{{ section.settings.countdown_end }}"
@@ -24,7 +22,7 @@
           alt: section.settings.headline
       }}
     {%- else -%}
-      <div class="ps-hero__placeholder"></div>
+      <img class="ps-hero__img" src="{{ 'lahore.webp' | asset_url }}" width="1983" height="793" fetchpriority="high" alt="Embroidered PakStyle bomber on the streets of Lahore">
     {%- endif -%}
     <div class="ps-hero__overlay" style="opacity: {{ overlay_opacity }};"></div>
   </div>
@@ -70,7 +68,7 @@
         </a>
       {%- endif -%}
       {%- if section.settings.cta2_text != blank -%}
-        <a href="{{ section.settings.cta2_link | default: '#' }}" class="btn btn-secondary ps-hero__btn ps-hero__btn--outline">
+        <a href="{{ section.settings.cta2_link | default: routes.all_products_collection_url }}" class="btn btn-secondary ps-hero__btn ps-hero__btn--outline">
           {{ section.settings.cta2_text }}
         </a>
       {%- endif -%}
@@ -84,8 +82,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: clamp(540px, 74svh, 920px);
     overflow: hidden;
   }
 
@@ -249,8 +246,23 @@
       font-size: 1.25rem;
     }
   }
+
+  #shopify-section-{{ section.id }} .ps-hero__img { object-position: 74% center; }
+  #shopify-section-{{ section.id }} .ps-hero__content { text-align: left; width: 100%; max-width: var(--container-width); padding-inline: var(--gutter); }
+  #shopify-section-{{ section.id }} .ps-hero__headline { text-transform: uppercase; max-width: 8ch; font-size: clamp(3.75rem,7.6vw,8.5rem); font-weight: 400; line-height: 1.04; letter-spacing: 0; }
+  #shopify-section-{{ section.id }} .ps-hero__subheadline { margin: 0 0 28px; max-width: 35ch; color: white; }
+  #shopify-section-{{ section.id }} .ps-hero__actions { justify-content: start; }
+  #shopify-section-{{ section.id }} .ps-hero__label { font-family: var(--font-body); color: white; background: transparent; padding: 0; border: 0; }
+  #shopify-section-{{ section.id }} .ps-hero__label::before { content: ''; display: inline-block; vertical-align: middle; margin-right: 12px; width: 38px; height: 2px; background: var(--color-accent); }
+  @media(max-width: 740px) {
+    #shopify-section-{{ section.id }} .ps-hero { align-items: flex-end; min-height: 78svh; }
+    #shopify-section-{{ section.id }} .ps-hero__media::after { content: ''; position:absolute; inset:0; background:linear-gradient(transparent 23%,#061121da); }
+    #shopify-section-{{ section.id }} .ps-hero__content { padding-block: 42px; }
+    #shopify-section-{{ section.id }} .ps-hero__img { object-position: 78% top; }
+  }
 </style>
 
+{% if section.settings.countdown_enabled and section.settings.countdown_end != blank %}
 <script>
   (function () {
     'use strict';
@@ -297,6 +309,7 @@
     setInterval(tick, 1000);
   })();
 </script>
+{% endif %}
 
 {% schema %}
 {
@@ -367,7 +380,7 @@
       "type": "checkbox",
       "id": "countdown_enabled",
       "label": "Enable countdown timer",
-      "default": true
+      "default": false
     },
     {
       "type": "text",

@@ -1,0 +1,16 @@
+{% if paginate.pages > 1 %}
+  <nav class="ps-pagination" aria-label="Pagination">
+    {% if paginate.previous %}<a href="{{ paginate.previous.url | escape }}" rel="prev" aria-label="Previous page">←</a>{% endif %}
+    {% for part in paginate.parts %}
+      {% assign page_number = part.title | plus: 0 %}
+      {% if part.is_link %}
+        <a href="{{ part.url | escape }}" aria-label="Page {{ part.title }}">{{ part.title }}</a>
+      {% elsif page_number == paginate.current_page %}
+        <span aria-current="page">{{ part.title }}</span>
+      {% else %}
+        <span>{{ part.title }}</span>
+      {% endif %}
+    {% endfor %}
+    {% if paginate.next %}<a href="{{ paginate.next.url | escape }}" rel="next" aria-label="Next page">→</a>{% endif %}
+  </nav>
+{% endif %}

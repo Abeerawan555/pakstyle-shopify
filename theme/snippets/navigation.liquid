@@ -1,0 +1,26 @@
+{% for link in menu.links %}
+  {% if link.links == blank %}
+    <a href="{{ link.url | escape }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+  {% else %}
+    <details>
+      <summary>{{ link.title | escape }}</summary>
+      <div class="ps-submenu">
+        {% unless link.url == '#' %}<a href="{{ link.url | escape }}">All {{ link.title | escape }}</a>{% endunless %}
+        {% for child in link.links %}
+          <a href="{{ child.url | escape }}">{{ child.title | escape }}</a>
+          {% for leaf in child.links %}
+            <a class="ps-submenu__child" href="{{ leaf.url | escape }}">{{ leaf.title | escape }}</a>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </details>
+  {% endif %}
+{% else %}
+  <a href="{{ routes.root_url }}">Home</a>
+  <a href="{{ routes.all_products_collection_url }}">Shop all</a>
+  {% assign handles = 'new-arrivals,streetwear,traditional-wear' | split: ',' %}
+  {% for handle in handles %}
+    {% if collections[handle] != blank %}<a href="{{ collections[handle].url }}">{{ collections[handle].title | escape }}</a>{% endif %}
+  {% endfor %}
+  {% if pages.contact != blank %}<a href="{{ pages.contact.url }}">{{ pages.contact.title | escape }}</a>{% endif %}
+{% endfor %}

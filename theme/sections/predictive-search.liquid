@@ -1,0 +1,16 @@
+{% if predictive_search.performed %}
+  <div data-suggestions>
+    {% for item in predictive_search.resources.products %}
+      <a href="{{ item.url | escape }}" class="ps-result">
+        {% if item.featured_image %}
+          {{ item.featured_image | image_url: width: 144 | image_tag: width: 64, loading: 'lazy', alt: '' }}
+        {% endif %}
+        <strong>{{ item.title | escape }}</strong>
+        <span>{% if item.price_varies %}From {% endif %}{{ item.price | money_with_currency }}</span>
+      </a>
+    {% else %}
+      <p>No matching products. Try another keyword or search all pages.</p>
+    {% endfor %}
+    <a class="link" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}">All results for “{{ predictive_search.terms | escape }}”</a>
+  </div>
+{% endif %}

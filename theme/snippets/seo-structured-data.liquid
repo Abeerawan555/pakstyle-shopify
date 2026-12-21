@@ -1,90 +1,20 @@
-{%- comment -%}
-  PakStyle — SEO JSON-LD Structured Data
-  Outputs structured data for Google Search rich snippets.
-{%- endcomment -%}
-
-{%- liquid
-  assign brand_name = 'PakStyle'
-  assign instagram_url = 'https://www.instagram.com/pakstyle'
-  assign facebook_url = 'https://www.facebook.com/pakstyle'
-  assign country_code = 'PK'
--%}
-
-{%- comment -%} 1. Global / Homepage: Store & Website Schema {%- endcomment -%}
-{%- if template.name == 'index' -%}
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Store",
-      "name": {{ brand_name | json }},
-      "url": {{ shop.url | json }},
-      "description": {{ shop.description | default: 'Bold casual clothing for young men in Pakistan.' | json }},
-      "image": {%- if settings.og_image -%}{{ settings.og_image | image_url: width: 600 | prepend: 'https:' | json }}{%- elsif shop.brand.logo -%}{{ shop.brand.logo | image_url: width: 600 | prepend: 'https:' | json }}{%- else -%}{{ shop.url | append: '/cdn/shop/files/logo.png' | json }}{%- endif -%},
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": {{ country_code | json }}
-      },
-      "sameAs": [
-        {{ instagram_url | json }},
-        {{ facebook_url | json }}
-      ]
-    }
-  </script>
-
+{% if template.name == 'index' %}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": {{ brand_name | json }},
+      "name": {{ shop.name | json }},
       "url": {{ shop.url | json }},
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "{{ shop.url }}/search?q={search_term_string}",
+        "target": "{{ shop.url }}{{ routes.search_url }}?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }
   </script>
-{%- endif -%}
-
-{%- comment -%} 2. Product Page Schema {%- endcomment -%}
-{%- if template.name == 'product' -%}
-  {%- assign current_variant = product.selected_or_first_available_variant -%}
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      "name": {{ product.title | json }},
-      "image": [
-        {%- for image in product.images -%}
-          {{ image.src | image_url: width: 1000 | prepend: 'https:' | json }}{%- unless forloop.last -%},{%- endunless -%}
-        {%- endfor -%}
-      ],
-      "description": {{ product.description | strip_html | strip_newlines | json }},
-      "sku": {{ current_variant.sku | default: product.id | json }},
-      "mpn": {{ current_variant.barcode | default: current_variant.sku | default: product.id | json }},
-      "brand": {
-        "@type": "Brand",
-        "name": {{ product.vendor | default: brand_name | json }}
-      },
-      "offers": {
-        "@type": "AggregateOffer",
-        "priceCurrency": {{ cart.currency.iso_code | json }},
-        "lowPrice": {{ product.price_min | divided_by: 100.0 | json }},
-        "highPrice": {{ product.price_max | divided_by: 100.0 | json }},
-        "offerCount": {{ product.variants.size | json }},
-        "price": {{ product.price | divided_by: 100.0 | json }},
-        "url": {{ shop.url | append: product.url | json }},
-        "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}",
-        "itemCondition": "https://schema.org/NewCondition"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.5",
-        "reviewCount": "24"
-      }
-    }
-  </script>
-{%- endif -%}
+{% elsif template.name == 'product' %}
+  <script type="application/ld+json">{{ product | structured_data }}</script>
+{% endif %}
 
 {%- comment -%} 3. Collection Page Schema {%- endcomment -%}
 {%- if template.name == 'collection' -%}

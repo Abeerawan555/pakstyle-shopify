@@ -9,6 +9,9 @@
         {{ section.settings.tagline | default: 'Bold style for the modern man' }}
       </p>
       <div class="ps-footer__social">
+        {% if section.settings.instagram_url != blank %}
+          <a href="{{ section.settings.instagram_url | escape }}" target="_blank" rel="noopener noreferrer">Instagram</a>
+        {% endif %}
         {%- if section.settings.facebook_url != blank -%}
           <a href="{{ section.settings.facebook_url }}" class="ps-footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -25,30 +28,29 @@
         {%- endif -%}
       </div>
     </div>
-
-    {%- comment -%} Column 2: Quick Links {%- endcomment -%}
     <div class="ps-footer__col">
-      <h3 class="ps-footer__heading" data-ps-footer-accordion-trigger>{{ 'footer.quick_links' | t }} <span class="ps-footer__accordion-arrow" aria-hidden="true">▼</span></h3>
-      <ul class="ps-footer__links" data-ps-footer-accordion-panel>
-        <li><a href="{{ routes.root_url }}">Home</a></li>
-        <li><a href="{{ routes.collections_url }}/new-arrivals">New Arrivals</a></li>
-        <li><a href="{{ routes.collections_url }}/men">Men</a></li>
-        <li><a href="{{ routes.collections_url }}/sale">Sale</a></li>
-        <li><a href="{{ routes.root_url }}pages/about">About</a></li>
+      <h3 class="ps-footer__heading">{{ 'footer.quick_links' | t }}</h3>
+      <ul class="ps-footer__links">
+        <li><a href="{{ routes.all_products_collection_url }}">Shop all</a></li>
+        <li><a href="{{ routes.search_url }}">{{ 'general.search' | t }}</a></li>
+        <li><a href="{{ routes.cart_url }}">{{ 'cart.title' | t }}</a></li>
+        {% if pages.about != blank %}<li><a href="{{ pages.about.url }}">{{ pages.about.title | escape }}</a></li>{% endif %}
       </ul>
     </div>
-
-    {%- comment -%} Column 3: Help {%- endcomment -%}
     <div class="ps-footer__col">
-      <h3 class="ps-footer__heading" data-ps-footer-accordion-trigger>{{ 'footer.help' | t }} <span class="ps-footer__accordion-arrow" aria-hidden="true">▼</span></h3>
-      <ul class="ps-footer__links" data-ps-footer-accordion-panel>
-        <li><a href="{{ routes.root_url }}pages/contact">Contact Us</a></li>
-        <li><a href="{{ routes.root_url }}pages/size-guide">Size Guide</a></li>
-        <li><a href="{{ routes.root_url }}pages/shipping-policy">Shipping Policy</a></li>
-        <li><a href="{{ routes.root_url }}pages/returns">Returns</a></li>
+      <h3 class="ps-footer__heading">{{ 'footer.help' | t }}</h3>
+      <ul class="ps-footer__links">
+        {% for link in linklists.footer.links %}
+          <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+        {% else %}
+          {% if pages.contact != blank %}<li><a href="{{ pages.contact.url }}">{{ pages.contact.title | escape }}</a></li>{% endif %}
+          {% for policy in shop.policies %}
+            {% if policy != blank %}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{% endif %}
+          {% endfor %}
+          <li><a href="{{ routes.search_url }}">Search the store</a></li>
+        {% endfor %}
       </ul>
     </div>
-
     {%- comment -%} Column 4: Newsletter {%- endcomment -%}
     <div class="ps-footer__col">
       <h3 class="ps-footer__heading">{{ 'footer.newsletter' | t }}</h3>
@@ -85,12 +87,7 @@
       <p class="ps-footer__copyright">
         &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.copyright_text | default: 'All rights reserved.' }}
       </p>
-      <div class="ps-footer__payments" aria-label="{{ 'footer.payment_methods' | t }}">
-        <span class="ps-footer__payment-badge" title="Visa">Visa</span>
-        <span class="ps-footer__payment-badge" title="Mastercard">Mastercard</span>
-        <span class="ps-footer__payment-badge ps-footer__payment-badge--local" title="EasyPaisa">EasyPaisa</span>
-        <span class="ps-footer__payment-badge ps-footer__payment-badge--local" title="JazzCash">JazzCash</span>
-      </div>
+      <span>{{ cart.currency.iso_code }}</span>
     </div>
   </div>
 </footer>
@@ -250,35 +247,8 @@
 
   .ps-footer__copyright {
     font-size: 0.8125rem;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.72);
     margin: 0;
-  }
-
-  .ps-footer__payments {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .ps-footer__payment-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 12px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 4px;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    color: rgba(255, 255, 255, 0.85);
-    text-transform: uppercase;
-  }
-
-  .ps-footer__payment-badge--local {
-    background: rgba(249, 115, 22, 0.2);
-    color: var(--color-accent, #F97316);
   }
 
   @media screen and (min-width: 768px) {
@@ -302,73 +272,11 @@
       text-align: left;
     }
   }
-    @media screen and (max-width: 767px) {
-      .ps-footer__heading {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        cursor: pointer;
-        padding: 12px 0;
-        margin-bottom: 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      }
-      .ps-footer__accordion-arrow {
-        font-size: 0.75rem;
-        transition: transform 0.3s ease;
-      }
-      .ps-footer__heading.is-active .ps-footer__accordion-arrow {
-        transform: rotate(180deg);
-      }
-      .ps-footer__links {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.3s ease-out, padding 0.3s ease;
-        padding: 0;
-      }
-      .ps-footer__links.is-open {
-        max-height: 300px;
-        padding: 12px 0;
-      }
-      .ps-footer__logo {
-        display: block;
-        text-align: center;
-        margin-bottom: 12px;
-      }
-      .ps-footer__tagline {
-        text-align: center;
-        max-width: 100%;
-        margin-bottom: 16px;
-      }
-      .ps-footer__social {
-        justify-content: center;
-        margin-bottom: 24px;
-      }
-      .ps-footer__col {
-        text-align: center;
-      }
-      .ps-footer__links a {
-        display: block;
-        padding: 8px 0;
-      }
-    }
-  </style>
-
-  <script>
-    (function() {
-      'use strict';
-      document.querySelectorAll('[data-ps-footer-accordion-trigger]').forEach(function (trigger) {
-        trigger.addEventListener('click', function () {
-          if (window.innerWidth >= 768) return;
-          var panel = trigger.nextElementSibling;
-          var isOpen = panel.classList.contains('is-open');
-
-          trigger.classList.toggle('is-active', !isOpen);
-          panel.classList.toggle('is-open', !isOpen);
-        });
-      });
-    })();
-  </script>
-
+  .ps-footer .ps-footer__grid { padding-inline: var(--gutter); grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+  .ps-footer .ps-footer__logo, .ps-footer .ps-footer__heading { font-weight: 400; letter-spacing: .04em; }
+  .ps-footer .ps-footer__newsletter-input { min-width: 0; }
+  .ps-footer .ps-footer__newsletter-btn { color: var(--color-primary); font-family: var(--font-body); }
+</style>
 {% schema %}
 {
   "name": "Footer",
