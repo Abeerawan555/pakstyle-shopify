@@ -68,10 +68,17 @@ async function page(path, expected) {
   const html = await response.text();
   assert.ok(html.includes(expected), 'Expected page content missing at ' + path);
   assert.ok(!html.includes('Application error') && !html.includes('$RX('), 'Server rendering failed');
+  return html;
 }
 
-test('homepage renders the first campaign with the correct accessible product link', async () => {
-  await page('/', 'aria-label="View Truck Art Bomber Jacket"');
+test('homepage hero retains the campaign CTA and indicators without hotspot or arrow controls', async () => {
+  const html = await page('/', 'Shop new arrivals');
+  const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(hero);
+  assert.match(hero, /href="\/collections\/new-arrivals"/);
+  assert.equal(hero.match(/aria-pressed=/g)?.length, 3);
+  assert.equal(hero.match(/aria-pressed="true"/g)?.length, 1);
+  assert.doesNotMatch(hero, /hotspot|Previous campaign|Next campaign|href="\/products\//);
 });
 
 test('product routes await handles for local and Shopify products', async () => {
